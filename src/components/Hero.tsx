@@ -230,20 +230,20 @@ export function Hero() {
           {/* Right Column: Editorial Portrait Plate */}
           <figure
             ref={portraitFrameRef}
-            className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[380px] xl:col-span-4"
+            className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[400px] xl:col-span-4"
           >
             <div className="border border-rule bg-plate p-2.5 sm:p-3">
-              <div className="portrait-parallax relative aspect-[4/5] w-full overflow-hidden bg-linen">
+              <div className="portrait-parallax relative aspect-square w-full overflow-hidden bg-linen">
                 <img
                   src={vanshPortrait}
-                  alt="Vansh Jindal standing beside carved sandstone columns in Mathura"
-                  width={1600}
-                  height={1600}
-                  sizes="(max-width: 1024px) 340px, 380px"
+                  alt="Portrait of Vansh Jindal"
+                  width={1280}
+                  height={1185}
+                  sizes="(max-width: 1024px) 360px, 400px"
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  className="h-full w-full object-cover object-[50%_18%] contrast-[1.03] saturate-[0.86] sepia-[0.06]"
+                  className="h-full w-full object-cover object-[50%_15%] contrast-[1.03] saturate-[0.86] sepia-[0.04]"
                 />
               </div>
               <figcaption className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.06em] text-ink-muted uppercase">
