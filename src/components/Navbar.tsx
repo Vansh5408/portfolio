@@ -44,7 +44,7 @@ export function Navbar() {
       return;
     }
 
-    scrollTo(`#${id}`, { offset: -72 });
+    scrollTo(`#${id}`, { offset: id === 'projects' ? -64 : -72 });
     window.history.replaceState(null, '', `#${id}`);
   };
 

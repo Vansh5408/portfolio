@@ -144,16 +144,25 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     ) => {
       const { offset = 0, immediate = false, duration } = options;
 
+      const resolveTargetElement = (
+        input: string | HTMLElement
+      ): HTMLElement | null => {
+        if (typeof input !== 'string') return input;
+        if (input.startsWith('#')) {
+          return document.getElementById(input.slice(1));
+        }
+        return (
+          document.getElementById(input) ||
+          document.querySelector<HTMLElement>(input)
+        );
+      };
+
       if (prefersReducedMotion || !lenisRef.current) {
         if (typeof target === 'number') {
           window.scrollTo({ top: target + offset, behavior: 'instant' });
           return;
         }
-        const element =
-          typeof target === 'string'
-            ? document.getElementById(target.replace(/^#/, '')) ||
-              document.querySelector<HTMLElement>(target)
-            : target;
+        const element = resolveTargetElement(target);
         if (element) {
           const top =
             element.getBoundingClientRect().top + window.scrollY + offset;
@@ -162,8 +171,19 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      let adjustedOffset = offset;
+      if (typeof target !== 'number' && offset !== 0) {
+        const element = resolveTargetElement(target);
+        if (element) {
+          const scrollMarginTop =
+            Number.parseFloat(window.getComputedStyle(element).scrollMarginTop) ||
+            0;
+          adjustedOffset = offset + scrollMarginTop;
+        }
+      }
+
       lenisRef.current.scrollTo(target, {
-        offset,
+        offset: adjustedOffset,
         immediate,
         duration,
       });

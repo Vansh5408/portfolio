@@ -77,7 +77,7 @@ export function App() {
               ScrollTrigger.refresh();
               lenis?.resize();
               scrollTo(`#${targetId}`, {
-                offset: -72,
+                offset: targetId === 'projects' ? -64 : -72,
                 immediate: prefersReducedMotion,
                 duration: 0.75,
               });

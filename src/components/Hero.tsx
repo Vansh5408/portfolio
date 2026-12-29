@@ -296,7 +296,7 @@ export function Hero({ introReady = true }: HeroProps) {
               <button
                 type="button"
                 data-cursor="pointer"
-                onClick={() => scrollTo('#projects', { offset: -72 })}
+                onClick={() => scrollTo('#projects', { offset: -64 })}
                 className={cn(
                   'group inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#f8f9ff] transition-all',
                   'hover:bg-accent-glow hover:shadow-[0_10px_28px_rgba(53,84,232,0.28)] dark:hover:shadow-[0_0_28px_rgba(79,110,255,0.4)]'
