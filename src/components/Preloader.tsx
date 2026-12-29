@@ -8,6 +8,26 @@ export interface PreloaderProps {
   onComplete?: () => void;
 }
 
+const PRELOADER_SESSION_KEY = 'vj_preloader_seen';
+
+function hasSeenPreloader(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markPreloaderSeen(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(PRELOADER_SESSION_KEY, '1');
+  } catch {
+    // Ignore storage access failures in restricted browsing modes
+  }
+}
+
 export function Preloader({ onComplete }: PreloaderProps) {
   const prefersReducedMotion = useReducedMotionSafe();
   const smoothScroll = useContext(SmoothScrollContext);
@@ -17,13 +37,14 @@ export function Preloader({ onComplete }: PreloaderProps) {
   const dotRef = useRef<SVGCircleElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const [percent, setPercent] = useState<number>(0);
-  const [done, setDone] = useState<boolean>(false);
+  const [done, setDone] = useState<boolean>(() => hasSeenPreloader());
 
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || hasSeenPreloader()) {
+      markPreloaderSeen();
       setPercent(100);
       setDone(true);
       onCompleteRef.current?.();
@@ -57,6 +78,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       const counter = { value: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
+          markPreloaderSeen();
           setDone(true);
           smoothScroll?.start();
           onCompleteRef.current?.();
@@ -136,6 +158,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
       ref={overlayRef}
       className={styles.overlay}
       role="status"
+      aria-live="polite"
+      aria-busy="true"
       aria-label="Loading Vansh Jindal portfolio"
     >
       <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-ink-secondary uppercase">

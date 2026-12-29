@@ -67,14 +67,28 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
 
     if (prefersReducedMotion) {
+      let resizeRafId: number | null = null;
       const handleNativeScroll = () => {
         notifyProgress(computeNativeProgress());
         ScrollTrigger.update();
       };
+      const handleNativeResize = () => {
+        if (resizeRafId !== null) return;
+        resizeRafId = window.requestAnimationFrame(() => {
+          resizeRafId = null;
+          notifyProgress(computeNativeProgress());
+          ScrollTrigger.refresh();
+        });
+      };
       window.addEventListener('scroll', handleNativeScroll, { passive: true });
+      window.addEventListener('resize', handleNativeResize, { passive: true });
       handleNativeScroll();
       return () => {
         window.removeEventListener('scroll', handleNativeScroll);
+        window.removeEventListener('resize', handleNativeResize);
+        if (resizeRafId !== null) {
+          window.cancelAnimationFrame(resizeRafId);
+        }
       };
     }
 
@@ -91,6 +105,17 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     lenis.on('scroll', handleLenisScroll);
 
+    let resizeRafId: number | null = null;
+    const handleResize = () => {
+      if (resizeRafId !== null) return;
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = null;
+        lenis.resize();
+        ScrollTrigger.refresh();
+      });
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
     const tick = (time: number) => {
       lenis.raf(time * 1000);
     };
@@ -99,6 +124,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener('resize', handleResize);
+      if (resizeRafId !== null) {
+        window.cancelAnimationFrame(resizeRafId);
+      }
       gsap.ticker.remove(tick);
       lenis.off('scroll', handleLenisScroll);
       lenis.destroy();
