@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CustomCursor from './components/CustomCursor.tsx';
+import ErrorBoundary from './components/ErrorBoundary.tsx';
 import Footer from './components/Footer.tsx';
 import Navbar from './components/Navbar.tsx';
 import Preloader from './components/Preloader.tsx';
@@ -129,15 +130,17 @@ export function App() {
       <Navbar />
 
       <div className="flex-1">
-        <Suspense
-          fallback={<main id="main-content" className="min-h-screen bg-canvas text-ink" />}
-        >
-          <Routes>
-            <Route path="/" element={<HomePage introReady={introReady} />} />
-            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="*" element={<HomePage introReady={introReady} />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense
+            fallback={<main id="main-content" className="min-h-screen bg-canvas text-ink" />}
+          >
+            <Routes>
+              <Route path="/" element={<HomePage introReady={introReady} />} />
+              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+              <Route path="*" element={<HomePage introReady={introReady} />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </div>
 
       <Footer />

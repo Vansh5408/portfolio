@@ -16,6 +16,7 @@ import {
 } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
 import { splitElementText, type SplitTextResult } from '../utils/splitText.ts';
+import SectionHeader from './SectionHeader.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,29 +110,18 @@ export function Achievements() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.2em] text-ink-secondary uppercase">
-            <span className="inline-flex items-center gap-2 text-accent-glow">
-              <Trophy className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              04 // RECOGNITION &amp; MILESTONES
-            </span>
-            <span className="text-ink-dim">VERIFIED COMPETITIVE TRACK RECORD</span>
-          </div>
-
-          <h2
-            ref={headingRef}
-            id="achievements-heading"
-            aria-label="Competitive milestones and verified credentials."
-            className="display-section max-w-3xl text-4xl text-ink uppercase sm:text-5xl"
-          >
-            COMPETITIVE MILESTONES &amp; CREDENTIALS.
-          </h2>
-
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Regional and national contest finals, algorithmic benchmarks, and verified
-            technical training across computer science fundamentals.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="04 // RECOGNITION & MILESTONES"
+          eyebrowIcon={
+            <Trophy className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+          }
+          meta="VERIFIED COMPETITIVE TRACK RECORD"
+          title="COMPETITIVE MILESTONES & CREDENTIALS."
+          headingId="achievements-heading"
+          headingAriaLabel="Competitive milestones and verified credentials."
+          headingRef={headingRef}
+          description="Regional and national contest finals, algorithmic benchmarks, and verified technical training across computer science fundamentals."
+        />
 
         {/* 4 Verified Editorial Achievement Cards */}
         <div

@@ -6,6 +6,7 @@ import { JOURNEY_DATA } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
 import { cn } from '../utils/cn.ts';
 import { splitElementText, type SplitTextResult } from '../utils/splitText.ts';
+import SectionHeader from './SectionHeader.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,30 +92,18 @@ export function Journey() {
       className="relative scroll-mt-20 py-24 md:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.2em] text-ink-secondary uppercase">
-            <span className="inline-flex items-center gap-2 text-accent-glow">
-              <GraduationCap className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              05 // ACADEMIC &amp; LEARNING JOURNEY
-            </span>
-            <span className="text-ink-dim">B.TECH CSE · 2023–2027</span>
-          </div>
-
-          <h2
-            ref={headingRef}
-            id="journey-heading"
-            aria-label="Academic and engineering progression."
-            className="display-section max-w-3xl text-4xl text-ink uppercase sm:text-5xl"
-          >
-            ACADEMIC &amp; ENGINEERING PROGRESSION.
-          </h2>
-
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-            My university computer science learning timeline at GLA University, Mathura —
-            progressing from programming fundamentals and DSA to fault-tolerant backend
-            systems and applied AI.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="05 // ACADEMIC & LEARNING JOURNEY"
+          eyebrowIcon={
+            <GraduationCap className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+          }
+          meta="B.TECH CSE · 2023–2027"
+          title="ACADEMIC & ENGINEERING PROGRESSION."
+          headingId="journey-heading"
+          headingAriaLabel="Academic and engineering progression."
+          headingRef={headingRef}
+          description="My university computer science learning timeline at GLA University, Mathura — progressing from programming fundamentals and DSA to fault-tolerant backend systems and applied AI."
+        />
 
         {/* Vertical Timeline with GSAP Scroll-Scrubbed Progress Rail */}
         <div ref={timelineRef} className="relative mt-14">
