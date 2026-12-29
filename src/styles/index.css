@@ -37,6 +37,10 @@
   --scrollbar-thumb: rgba(11, 11, 15, 0.18);
   --scrollbar-thumb-hover: rgba(11, 11, 15, 0.34);
 
+  --section-space: clamp(5rem, 8vw, 8rem);
+  --heading-display-fluid: clamp(2.15rem, 4.4vw, 3.25rem);
+  --body-fluid: clamp(0.95rem, 0.92rem + 0.22vw, 1.0625rem);
+
   color-scheme: light;
 }
 
@@ -163,6 +167,7 @@ html.lenis body {
   :focus-visible {
     outline: 2px solid var(--accent-cobalt);
     outline-offset: 3px;
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
 }
 
@@ -206,6 +211,7 @@ html.has-custom-cursor * {
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 0.94;
+    text-wrap: balance;
   }
 
   .display-section {
@@ -213,6 +219,17 @@ html.has-custom-cursor * {
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .editorial-prose {
+    font-size: var(--body-fluid);
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+
+  .section-rhythm {
+    padding-block: var(--section-space);
   }
 
   .hairline-divider {
@@ -347,5 +364,61 @@ html.has-custom-cursor * {
   .elevated-card::after,
   [data-shadow-inflect]::after {
     display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Print Stylesheet (Clean Paper Readability)
+ * -------------------------------------------------------------------------- */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111115 !important;
+    font-size: 11pt;
+    overflow: visible !important;
+  }
+
+  .grain-overlay,
+  .fixed[aria-hidden="true"],
+  header,
+  canvas,
+  [role="status"] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000000 !important;
+    break-after: avoid;
+    text-shadow: none !important;
+  }
+
+  .accent-gradient-text {
+    background: none !important;
+    color: #111115 !important;
+    -webkit-text-fill-color: #111115 !important;
+  }
+
+  .surface-panel,
+  .elevated-card,
+  [data-shadow-inflect] {
+    background: #ffffff !important;
+    color: #111115 !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .elevated-card::after,
+  [data-shadow-inflect]::after {
+    display: none !important;
+  }
+
+  a {
+    color: #111115 !important;
+    text-decoration: underline;
   }
 }
