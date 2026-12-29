@@ -1,0 +1,35 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  clip-path: inset(0 0 0% 0);
+  will-change: clip-path;
+}
+
+.svgMark {
+  width: clamp(88px, 14vw, 132px);
+  height: clamp(88px, 14vw, 132px);
+}
+
+.hairlineTrack {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-subtle);
+  overflow: hidden;
+}
+
+.hairlineFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent-cobalt) 0%, var(--accent-cobalt-glow) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}

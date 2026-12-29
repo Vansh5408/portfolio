@@ -1,0 +1,202 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export interface ScrollToOptions {
+  offset?: number;
+  immediate?: boolean;
+  duration?: number;
+}
+
+export interface SmoothScrollContextValue {
+  lenis: Lenis | null;
+  scrollTo: (
+    target: string | number | HTMLElement,
+    options?: ScrollToOptions
+  ) => void;
+  stop: () => void;
+  start: () => void;
+  getScrollProgress: () => number;
+  subscribeProgress: (listener: () => void) => () => void;
+}
+
+const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(
+  null
+);
+
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  const prefersReducedMotion = useReducedMotionSafe();
+  const lenisRef = useRef<Lenis | null>(null);
+  const progressRef = useRef<number>(0);
+  const listenersRef = useRef<Set<() => void>>(new Set());
+
+  const notifyProgress = useCallback((nextProgress: number) => {
+    const clamped = Math.max(0, Math.min(1, nextProgress));
+    if (Math.abs(clamped - progressRef.current) < 0.0005 && clamped !== 0 && clamped !== 1) {
+      return;
+    }
+    progressRef.current = clamped;
+    document.documentElement.style.setProperty(
+      '--scroll-progress',
+      clamped.toFixed(4)
+    );
+    listenersRef.current.forEach((listener) => listener());
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    const computeNativeProgress = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) return 0;
+      return window.scrollY / maxScroll;
+    };
+
+    if (prefersReducedMotion) {
+      const handleNativeScroll = () => {
+        notifyProgress(computeNativeProgress());
+        ScrollTrigger.update();
+      };
+      window.addEventListener('scroll', handleNativeScroll, { passive: true });
+      handleNativeScroll();
+      return () => {
+        window.removeEventListener('scroll', handleNativeScroll);
+      };
+    }
+
+    const lenis = new Lenis({
+      lerp: 0.09,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    const handleLenisScroll = ({ progress }: { progress: number }) => {
+      ScrollTrigger.update();
+      notifyProgress(Number.isFinite(progress) ? progress : computeNativeProgress());
+    };
+
+    lenis.on('scroll', handleLenisScroll);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.off('scroll', handleLenisScroll);
+      lenis.destroy();
+      lenisRef.current = null;
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      document.documentElement.classList.remove('lenis-stopped');
+    };
+  }, [prefersReducedMotion, notifyProgress]);
+
+  const scrollTo = useCallback(
+    (
+      target: string | number | HTMLElement,
+      options: ScrollToOptions = {}
+    ) => {
+      const { offset = 0, immediate = false, duration } = options;
+
+      if (prefersReducedMotion || !lenisRef.current) {
+        if (typeof target === 'number') {
+          window.scrollTo({ top: target + offset, behavior: 'instant' });
+          return;
+        }
+        const element =
+          typeof target === 'string'
+            ? document.getElementById(target.replace(/^#/, '')) ||
+              document.querySelector<HTMLElement>(target)
+            : target;
+        if (element) {
+          const top =
+            element.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({ top, behavior: 'instant' });
+        }
+        return;
+      }
+
+      lenisRef.current.scrollTo(target, {
+        offset,
+        immediate,
+        duration,
+      });
+    },
+    [prefersReducedMotion]
+  );
+
+  const stop = useCallback(() => {
+    lenisRef.current?.stop();
+    document.documentElement.classList.add('lenis-stopped');
+  }, []);
+
+  const start = useCallback(() => {
+    document.documentElement.classList.remove('lenis-stopped');
+    lenisRef.current?.start();
+  }, []);
+
+  const getScrollProgress = useCallback(() => progressRef.current, []);
+
+  const subscribeProgress = useCallback((listener: () => void) => {
+    listenersRef.current.add(listener);
+    return () => {
+      listenersRef.current.delete(listener);
+    };
+  }, []);
+
+  const value = useMemo<SmoothScrollContextValue>(
+    () => ({
+      get lenis() {
+        return lenisRef.current;
+      },
+      scrollTo,
+      stop,
+      start,
+      getScrollProgress,
+      subscribeProgress,
+    }),
+    [scrollTo, stop, start, getScrollProgress, subscribeProgress]
+  );
+
+  return (
+    <SmoothScrollContext.Provider value={value}>
+      {children}
+    </SmoothScrollContext.Provider>
+  );
+}
+
+export function useSmoothScroll(): SmoothScrollContextValue {
+  const ctx = useContext(SmoothScrollContext);
+  if (!ctx) {
+    throw new Error('useSmoothScroll must be used within SmoothScrollProvider');
+  }
+  return ctx;
+}
+
+export function useScrollProgress(): number {
+  const { getScrollProgress, subscribeProgress } = useSmoothScroll();
+  return useSyncExternalStore(
+    subscribeProgress,
+    getScrollProgress,
+    () => 0
+  );
+}
+
+export default SmoothScrollContext;

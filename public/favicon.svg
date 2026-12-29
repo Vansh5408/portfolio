@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vj-accent" x1="46" y1="36" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#09090b" stroke="#27272a" stroke-width="2" />
+  <path
+    d="M13 20.5L21 42.5L29 20.5"
+    stroke="#fafafa"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M41 20.5V35.5C41 40.5 37.8 43 33.5 43C31.2 43 29.5 42.2 28.5 41"
+    stroke="#fafafa"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="50" cy="40.5" r="3.2" fill="url(#vj-accent)" />
+</svg>

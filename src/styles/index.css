@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode toggled via .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+ * Editorial Dual-Theme Design System (Swiss Gallery Light / Obsidian Dark)
+ * -------------------------------------------------------------------------- */
+:root {
+  --bg-canvas: #f5f4ef;
+  --bg-surface: #eceae2;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #0b0b0f;
+  --text-secondary: #4e4e58;
+  --text-dim: #686875;
+
+  --accent-cobalt: #3554e8;
+  --accent-cobalt-glow: #2a47d6;
+  --accent-soft: rgba(53, 84, 232, 0.1);
+
+  --border-subtle: rgba(11, 11, 15, 0.1);
+  --border-hover: rgba(11, 11, 15, 0.24);
+
+  --glass-bg: rgba(245, 244, 239, 0.82);
+  --card-shadow: 0 10px 30px -14px rgba(11, 11, 15, 0.1);
+  --svg-line-idle: rgba(11, 11, 15, 0.12);
+  --selection-bg: rgba(53, 84, 232, 0.2);
+
+  --scrollbar-track: #f5f4ef;
+  --scrollbar-thumb: rgba(11, 11, 15, 0.18);
+  --scrollbar-thumb-hover: rgba(11, 11, 15, 0.34);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #060608;
+  --bg-surface: #0d0d11;
+  --bg-elevated: #14141b;
+
+  --text-primary: #f3f1eb;
+  --text-secondary: #8e8e98;
+  --text-dim: #5a5a64;
+
+  --accent-cobalt: #4f6eff;
+  --accent-cobalt-glow: #728bff;
+  --accent-soft: rgba(79, 110, 255, 0.14);
+
+  --border-subtle: rgba(243, 241, 235, 0.09);
+  --border-hover: rgba(243, 241, 235, 0.22);
+
+  --glass-bg: rgba(6, 6, 8, 0.78);
+  --card-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.65);
+  --svg-line-idle: rgba(243, 241, 235, 0.1);
+  --selection-bg: rgba(79, 110, 255, 0.32);
+
+  --scrollbar-track: #060608;
+  --scrollbar-thumb: rgba(243, 241, 235, 0.14);
+  --scrollbar-thumb-hover: rgba(243, 241, 235, 0.28);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-dim);
+  --color-ink-dim: var(--text-dim);
+
+  --color-accent: var(--accent-cobalt);
+  --color-accent-glow: var(--accent-cobalt-glow);
+  --color-accent-sky: var(--accent-cobalt-glow);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+}
+
+/* --------------------------------------------------------------------------
+ * Lenis Smooth Scroll Core Styles
+ * -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * Base Typography, Selection, Focus & Scrollbar
+ * -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom desktop pointer cursor hiding when GSAP cursor is active */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* --------------------------------------------------------------------------
+ * Editorial Layout Primitives & Procedural Grain
+ * Note: Never set CSS transition on opacity/transform for GSAP ScrollTrigger nodes
+ * -------------------------------------------------------------------------- */
+@layer components {
+  .display-hero {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+  }
+
+  .display-section {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .hairline-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--border-subtle) 15%,
+      var(--border-subtle) 85%,
+      transparent 100%
+    );
+  }
+
+  .surface-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .elevated-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  }
+
+  .elevated-card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .glass-surface {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .accent-gradient-text {
+    background-image: linear-gradient(125deg, #0b0b0f 10%, #3554e8 60%, #2a47d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .accent-gradient-text {
+    background-image: linear-gradient(125deg, #f3f1eb 10%, #728bff 60%, #4f6eff 100%);
+  }
+
+  .clip-reveal-mask {
+    overflow: hidden;
+  }
+
+  .clip-inset-hidden {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .clip-inset-visible {
+    clip-path: inset(0 0 0% 0);
+  }
+
+  /* Subtle procedural film grain overlay using inline SVG noise filter */
+  .grain-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .dark .grain-overlay {
+    opacity: 0.032;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Reduced Motion Accessibility
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .grain-overlay {
+    display: none;
+  }
+}
