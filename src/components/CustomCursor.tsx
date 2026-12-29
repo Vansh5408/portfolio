@@ -113,7 +113,7 @@ export function CustomCursor() {
         ref={ringRef}
         aria-hidden="true"
         className={cn(
-          'pointer-events-none fixed top-0 left-0 z-[75] flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out',
+          'pointer-events-none fixed top-0 left-0 z-[75] flex items-center justify-center overflow-hidden whitespace-nowrap rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out',
           !visible && 'opacity-0',
           visible &&
             variant === 'default' &&
@@ -129,7 +129,7 @@ export function CustomCursor() {
             'h-8 w-20 border-border-hover bg-elevated/95 font-mono text-[10px] font-semibold tracking-widest text-ink opacity-100 shadow-md'
         )}
       >
-        {isPill && <span>{label}</span>}
+        {isPill && <span className="whitespace-nowrap">{label}</span>}
       </div>
     </>
   );

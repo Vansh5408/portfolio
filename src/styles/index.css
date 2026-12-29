@@ -24,6 +24,12 @@
 
   --glass-bg: rgba(245, 244, 239, 0.82);
   --card-shadow: 0 10px 30px -14px rgba(11, 11, 15, 0.1);
+  --global-sx: 0;
+  --global-sy: 0;
+  --shadow-umbra: rgba(11, 11, 15, 0.16);
+  --shadow-penumbra: rgba(53, 84, 232, 0.12);
+  --rim-light: rgba(53, 84, 232, 0.14);
+  --text-shadow-depth: rgba(11, 11, 15, 0.12);
   --svg-line-idle: rgba(11, 11, 15, 0.12);
   --selection-bg: rgba(53, 84, 232, 0.2);
 
@@ -52,6 +58,10 @@
 
   --glass-bg: rgba(6, 6, 8, 0.78);
   --card-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.65);
+  --shadow-umbra: rgba(0, 0, 0, 0.72);
+  --shadow-penumbra: rgba(79, 110, 255, 0.14);
+  --rim-light: rgba(114, 139, 255, 0.22);
+  --text-shadow-depth: rgba(0, 0, 0, 0.75);
   --svg-line-idle: rgba(243, 241, 235, 0.1);
   --selection-bg: rgba(79, 110, 255, 0.32);
 
@@ -226,12 +236,44 @@ html.has-custom-cursor * {
   .elevated-card {
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--card-shadow);
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   }
 
   .elevated-card:hover {
     border-color: var(--border-hover);
+  }
+
+  .elevated-card,
+  [data-shadow-inflect] {
+    position: relative;
+    box-shadow:
+      calc(var(--sx, 0) * -16px) calc(var(--sy, 0) * -16px + 14px) 34px -10px var(--shadow-umbra),
+      calc(var(--sx, 0) * -6px) calc(var(--sy, 0) * -6px + 4px) 18px -6px var(--shadow-penumbra),
+      var(--card-shadow);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease-out, color 0.25s ease;
+  }
+
+  .elevated-card::after,
+  [data-shadow-inflect]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--rim-light),
+      transparent 68%
+    );
+    opacity: calc(var(--shadow-active, 0) * 0.85);
+    transition: opacity 0.28s ease;
+  }
+
+  .shadow-inflect-text {
+    text-shadow:
+      calc(var(--global-sx, 0) * -8px) calc(var(--global-sy, 0) * -6px + 4px) 22px var(--text-shadow-depth),
+      calc(var(--global-sx, 0) * -3px) calc(var(--global-sy, 0) * -2px + 1px) 8px var(--shadow-penumbra);
   }
 
   .glass-surface {
@@ -299,6 +341,11 @@ html.has-custom-cursor * {
   }
 
   .grain-overlay {
+    display: none;
+  }
+
+  .elevated-card::after,
+  [data-shadow-inflect]::after {
     display: none;
   }
 }

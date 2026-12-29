@@ -9,6 +9,7 @@ import Preloader from './components/Preloader.tsx';
 import { useSmoothScroll } from './context/SmoothScrollContext.tsx';
 import { useReducedMotionSafe } from './hooks/useReducedMotionSafe.ts';
 import HomePage from './pages/HomePage.tsx';
+import { initShadowInflection } from './utils/shadowInflection.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,8 @@ export function App() {
       setIntroReady(true);
     }
   }, [prefersReducedMotion, introReady]);
+
+  useEffect(() => initShadowInflection(), []);
 
   useEffect(() => {
     const pathChanged = prevPathRef.current !== location.pathname;

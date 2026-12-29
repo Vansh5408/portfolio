@@ -242,7 +242,7 @@ export function Hero({ introReady = true }: HeroProps) {
           <h1
             ref={nameRef}
             aria-label={PERSONAL_INFO.name}
-            className="display-hero text-[clamp(3.15rem,8.4vw,6.85rem)] text-ink uppercase"
+            className="display-hero shadow-inflect-text text-[clamp(3.15rem,8.4vw,6.85rem)] text-ink uppercase"
           >
             VANSH JINDAL
           </h1>

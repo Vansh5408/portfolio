@@ -224,7 +224,8 @@ export function About() {
           <div className="space-y-6 lg:col-span-5">
             <figure
               ref={portraitRef}
-              className="group relative overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[var(--card-shadow)] transition-[border-color,box-shadow] duration-300 hover:border-accent/40"
+              data-shadow-inflect
+              className="group relative overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color] duration-300 hover:border-accent/40"
             >
               <div className="relative aspect-[4/5] max-h-[440px] w-full overflow-hidden">
                 <img
@@ -282,6 +283,7 @@ export function About() {
               {VERIFIED_STATS.map((stat, index) => (
                 <div
                   key={stat.id}
+                  data-shadow-inflect
                   className="surface-panel rounded-xl p-4 transition-colors hover:border-border-hover"
                 >
                   <span
@@ -314,6 +316,7 @@ export function About() {
                   <article
                     key={card.id}
                     data-about-reveal
+                    data-shadow-inflect
                     className={`elevated-card group rounded-2xl p-5 sm:p-6 ${
                       isOffset ? 'lg:ml-8' : ''
                     }`}

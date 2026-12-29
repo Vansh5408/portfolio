@@ -156,7 +156,10 @@ export function Journey() {
                     />
                   </span>
 
-                  <article className="elevated-card rounded-2xl p-6 sm:p-7">
+                  <article
+                    data-shadow-inflect
+                    className="elevated-card rounded-2xl p-6 sm:p-7"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span className="rounded-md border border-accent/35 bg-accent/12 px-2.5 py-1 font-mono text-xs font-semibold text-accent-glow">

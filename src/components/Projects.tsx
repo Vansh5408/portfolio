@@ -49,10 +49,11 @@ function ProjectSlideContent({
 
   return (
     <article
+      data-shadow-inflect
       onMouseEnter={() => onHoverChange(project.id)}
       onMouseLeave={() => onHoverChange(null)}
       className={cn(
-        'elevated-card group relative flex flex-col overflow-hidden rounded-3xl transition-colors duration-300',
+        'elevated-card group relative flex flex-col overflow-hidden rounded-3xl',
         compact ? 'h-full p-5 sm:p-6' : 'p-5 sm:p-6 lg:p-6'
       )}
     >

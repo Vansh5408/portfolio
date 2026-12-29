@@ -410,6 +410,7 @@ export function ProjectPreview({
     <div
       role="img"
       aria-label={`${title} technical architecture schematic`}
+      data-shadow-inflect={isDetail ? '' : undefined}
       className={cn(
         'relative overflow-hidden rounded-2xl border border-border-subtle bg-surface/95 select-none',
         'bg-[radial-gradient(circle_at_top_right,rgba(79,110,255,0.12),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(114,139,255,0.08),transparent_55%)]',

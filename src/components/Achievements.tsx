@@ -146,6 +146,7 @@ export function Achievements() {
               <article
                 key={item.id}
                 data-achievement-card
+                data-shadow-inflect
                 className="elevated-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7"
               >
                 {/* Hover Cobalt Sheen */}

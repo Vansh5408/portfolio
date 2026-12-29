@@ -359,7 +359,7 @@ export function Contact() {
             ref={headingRef}
             id="contact-heading"
             aria-label="Have an idea? Let's build it."
-            className="display-section max-w-4xl text-4xl text-ink uppercase sm:text-5xl lg:text-6xl"
+            className="display-section shadow-inflect-text max-w-4xl text-4xl text-ink uppercase sm:text-5xl lg:text-6xl"
           >
             HAVE AN IDEA? LET&apos;S BUILD IT.
           </h2>
@@ -378,6 +378,7 @@ export function Contact() {
           <div className="space-y-4 lg:col-span-5">
             <div
               data-contact-reveal
+              data-shadow-inflect
               className="elevated-card rounded-2xl p-5 sm:p-6"
             >
               <div className="flex items-start gap-3.5">
@@ -437,6 +438,7 @@ export function Contact() {
 
             <a
               data-contact-reveal
+              data-shadow-inflect
               href={PERSONAL_INFO.socials.github}
               target="_blank"
               rel="noopener noreferrer"
@@ -463,6 +465,7 @@ export function Contact() {
 
             <a
               data-contact-reveal
+              data-shadow-inflect
               href={PERSONAL_INFO.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -489,6 +492,7 @@ export function Contact() {
 
             <a
               data-contact-reveal
+              data-shadow-inflect
               href={PERSONAL_INFO.socials.leetcode}
               target="_blank"
               rel="noopener noreferrer"
@@ -513,7 +517,11 @@ export function Contact() {
               />
             </a>
 
-            <div data-contact-reveal className="surface-panel rounded-2xl p-5">
+            <div
+              data-contact-reveal
+              data-shadow-inflect
+              className="surface-panel rounded-2xl p-5"
+            >
               <div className="flex items-center gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-elevated text-accent-glow">
                   <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
@@ -537,6 +545,7 @@ export function Contact() {
           <div className="lg:col-span-7">
             <div
               data-contact-reveal
+              data-shadow-inflect
               className="elevated-card rounded-2xl p-6 sm:p-8"
             >
               {submittedDraft ? (

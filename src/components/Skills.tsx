@@ -236,7 +236,10 @@ export function Skills() {
         </div>
 
         {/* Desktop Interactive SVG Architecture Constellation */}
-        <div className="surface-panel mt-10 hidden rounded-2xl p-6 lg:block">
+        <div
+          data-shadow-inflect
+          className="surface-panel mt-10 hidden rounded-2xl p-6 lg:block"
+        >
           <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-3">
             <span className="font-mono text-[11px] tracking-widest text-ink-dim uppercase">
               Interactive Dependency Graph · 6 Architectural Layers
@@ -365,12 +368,13 @@ export function Skills() {
               <article
                 key={category.id}
                 data-skill-card
+                data-shadow-inflect
                 onMouseEnter={() => setHoveredCategory(category.id)}
                 onMouseLeave={() => setHoveredCategory(null)}
                 className={cn(
-                  'elevated-card group flex flex-col justify-between rounded-2xl p-6 transition-[border-color,background-color,box-shadow] duration-300',
+                  'elevated-card group flex flex-col justify-between rounded-2xl p-6',
                   isCategoryActive &&
-                    'border-accent/55 bg-accent/[0.06] shadow-[0_12px_32px_rgba(53,84,232,0.1)] dark:bg-[#151726] dark:shadow-[0_0_32px_rgba(79,110,255,0.12)]'
+                    'border-accent/55 bg-accent/[0.06] dark:bg-[#151726]'
                 )}
               >
                 <div

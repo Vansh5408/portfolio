@@ -97,6 +97,8 @@ function SculptureRig({
   isDark: boolean;
 }) {
   const rootRef = useRef<THREE.Group>(null);
+  const keyLightRef = useRef<THREE.DirectionalLight>(null);
+  const shadowCoreRef = useRef<THREE.Mesh>(null);
   const innerCoreRef = useRef<THREE.Mesh>(null);
   const outerCageRef = useRef<THREE.Mesh>(null);
   const knotRef = useRef<THREE.Mesh>(null);
@@ -107,10 +109,22 @@ function SculptureRig({
   const responsiveScale = Math.min(1.08, Math.max(0.72, viewport.width / 8.2));
 
   const resources = useMemo(() => {
+    const shadowCoreGeo = new THREE.IcosahedronGeometry(0.86, 1);
     const innerGeo = new THREE.IcosahedronGeometry(1.18, 2);
     const outerGeo = new THREE.IcosahedronGeometry(1.62, 1);
-    const knotGeo = new THREE.TorusKnotGeometry(1.06, 0.036, 160, 16, 2, 3);
+    const knotGeo = new THREE.TorusKnotGeometry(1.06, 0.04, 160, 16, 2, 3);
     const ringGeo = new THREE.TorusGeometry(2.12, 0.008, 12, 120);
+    const groundPlaneGeo = new THREE.PlaneGeometry(11, 11);
+    const floorRingGeo = new THREE.TorusGeometry(1.78, 0.009, 12, 96);
+
+    const shadowCoreMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#0c1330'),
+      emissive: new THREE.Color('#1d2d7a'),
+      emissiveIntensity: 0.35,
+      metalness: 0.5,
+      roughness: 0.35,
+      flatShading: true,
+    });
 
     const fresnelMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -136,18 +150,28 @@ function SculptureRig({
     const knotMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#4f6eff'),
       emissive: new THREE.Color('#3047c8'),
-      emissiveIntensity: 0.65,
+      emissiveIntensity: 0.6,
       metalness: 0.65,
       roughness: 0.25,
       wireframe: true,
-      transparent: true,
-      opacity: 0.58,
     });
 
     const ringMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color('#a7b6ff'),
       transparent: true,
       opacity: 0.24,
+    });
+
+    const groundShadowMat = new THREE.ShadowMaterial({
+      color: new THREE.Color('#020309'),
+      transparent: true,
+      opacity: 0.48,
+    });
+
+    const floorRingMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color('#4f6eff'),
+      transparent: true,
+      opacity: 0.22,
     });
 
     const particleCount = 260;
@@ -173,21 +197,30 @@ function SculptureRig({
     });
 
     return {
+      shadowCoreGeo,
       innerGeo,
       outerGeo,
       knotGeo,
       ringGeo,
+      groundPlaneGeo,
+      floorRingGeo,
       particlesGeo,
+      shadowCoreMat,
       fresnelMat,
       outerCageMat,
       knotMat,
       ringMat,
+      groundShadowMat,
+      floorRingMat,
       particlesMat,
     };
   }, []);
 
   useEffect(() => {
     if (isDark) {
+      resources.shadowCoreMat.color.set('#0c1330');
+      resources.shadowCoreMat.emissive.set('#1d2d7a');
+      resources.shadowCoreMat.emissiveIntensity = 0.35;
       resources.fresnelMat.uniforms.uBaseAlpha.value = 0.2;
       resources.fresnelMat.uniforms.uCoreColor.value.set('#0d1226');
       resources.fresnelMat.uniforms.uCobaltColor.value.set('#4f6eff');
@@ -196,13 +229,19 @@ function SculptureRig({
       resources.outerCageMat.opacity = 0.3;
       resources.knotMat.color.set('#4f6eff');
       resources.knotMat.emissive.set('#3047c8');
-      resources.knotMat.emissiveIntensity = 0.65;
-      resources.knotMat.opacity = 0.58;
+      resources.knotMat.emissiveIntensity = 0.6;
       resources.ringMat.color.set('#a7b6ff');
       resources.ringMat.opacity = 0.24;
+      resources.groundShadowMat.color.set('#020309');
+      resources.groundShadowMat.opacity = 0.48;
+      resources.floorRingMat.color.set('#4f6eff');
+      resources.floorRingMat.opacity = 0.22;
       resources.particlesMat.color.set('#b4c5ff');
       resources.particlesMat.opacity = 0.65;
     } else {
+      resources.shadowCoreMat.color.set('#8096d6');
+      resources.shadowCoreMat.emissive.set('#3554e8');
+      resources.shadowCoreMat.emissiveIntensity = 0.14;
       resources.fresnelMat.uniforms.uBaseAlpha.value = 0.14;
       resources.fresnelMat.uniforms.uCoreColor.value.set('#c7d4f6');
       resources.fresnelMat.uniforms.uCobaltColor.value.set('#2d4be0');
@@ -211,10 +250,13 @@ function SculptureRig({
       resources.outerCageMat.opacity = 0.34;
       resources.knotMat.color.set('#2d4be0');
       resources.knotMat.emissive.set('#4f6eff');
-      resources.knotMat.emissiveIntensity = 0.32;
-      resources.knotMat.opacity = 0.62;
+      resources.knotMat.emissiveIntensity = 0.28;
       resources.ringMat.color.set('#334175');
       resources.ringMat.opacity = 0.28;
+      resources.groundShadowMat.color.set('#1c264f');
+      resources.groundShadowMat.opacity = 0.2;
+      resources.floorRingMat.color.set('#2d4be0');
+      resources.floorRingMat.opacity = 0.22;
       resources.particlesMat.color.set('#263466');
       resources.particlesMat.opacity = 0.72;
     }
@@ -222,15 +264,21 @@ function SculptureRig({
 
   useEffect(() => {
     return () => {
+      resources.shadowCoreGeo.dispose();
       resources.innerGeo.dispose();
       resources.outerGeo.dispose();
       resources.knotGeo.dispose();
       resources.ringGeo.dispose();
+      resources.groundPlaneGeo.dispose();
+      resources.floorRingGeo.dispose();
       resources.particlesGeo.dispose();
+      resources.shadowCoreMat.dispose();
       resources.fresnelMat.dispose();
       resources.outerCageMat.dispose();
       resources.knotMat.dispose();
       resources.ringMat.dispose();
+      resources.groundShadowMat.dispose();
+      resources.floorRingMat.dispose();
       resources.particlesMat.dispose();
     };
   }, [resources]);
@@ -241,6 +289,19 @@ function SculptureRig({
 
     const targetX = pointerRef.current.x * 0.36;
     const targetY = pointerRef.current.y * 0.28;
+
+    if (keyLightRef.current) {
+      keyLightRef.current.position.x = THREE.MathUtils.lerp(
+        keyLightRef.current.position.x,
+        3.2 + pointerRef.current.x * 2.8,
+        0.06
+      );
+      keyLightRef.current.position.y = THREE.MathUtils.lerp(
+        keyLightRef.current.position.y,
+        4.8 + pointerRef.current.y * 1.8,
+        0.06
+      );
+    }
 
     if (rootRef.current) {
       rootRef.current.rotation.y = THREE.MathUtils.lerp(
@@ -254,6 +315,11 @@ function SculptureRig({
         0.05
       );
       rootRef.current.position.y = Math.sin(elapsed * 0.65) * 0.08;
+    }
+
+    if (shadowCoreRef.current) {
+      shadowCoreRef.current.rotation.y += delta * 0.16;
+      shadowCoreRef.current.rotation.z += delta * 0.08;
     }
 
     if (innerCoreRef.current) {
@@ -282,32 +348,77 @@ function SculptureRig({
   });
 
   return (
-    <group ref={rootRef} scale={responsiveScale}>
+    <group scale={responsiveScale}>
+      {/* Pointer-inflecting directional key light for real-time soft shadow casting */}
+      <directionalLight
+        ref={keyLightRef}
+        position={[3.2, 4.8, 4.2]}
+        intensity={isDark ? 1.6 : 1.25}
+        color={isDark ? '#a7b6ff' : '#dbe5ff'}
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-bias={-0.0004}
+        shadow-camera-left={-4}
+        shadow-camera-right={4}
+        shadow-camera-top={4}
+        shadow-camera-bottom={-4}
+        shadow-camera-near={0.5}
+        shadow-camera-far={16}
+      />
+
+      <group ref={rootRef}>
+        <mesh
+          ref={shadowCoreRef}
+          castShadow
+          receiveShadow
+          geometry={resources.shadowCoreGeo}
+          material={resources.shadowCoreMat}
+        />
+        <mesh
+          ref={innerCoreRef}
+          geometry={resources.innerGeo}
+          material={resources.fresnelMat}
+        />
+        <mesh
+          ref={outerCageRef}
+          castShadow
+          geometry={resources.outerGeo}
+          material={resources.outerCageMat}
+        />
+        <mesh
+          ref={knotRef}
+          castShadow
+          receiveShadow
+          geometry={resources.knotGeo}
+          material={resources.knotMat}
+        />
+        <mesh
+          ref={ringRef}
+          geometry={resources.ringGeo}
+          material={resources.ringMat}
+          rotation={[Math.PI / 2.7, 0.35, 0]}
+        />
+        <points
+          ref={particlesRef}
+          geometry={resources.particlesGeo}
+          material={resources.particlesMat}
+        />
+      </group>
+
+      {/* Horizontal shadow-catcher floor plane + concentric anchor ring */}
       <mesh
-        ref={innerCoreRef}
-        geometry={resources.innerGeo}
-        material={resources.fresnelMat}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -2.05, 0]}
+        receiveShadow
+        geometry={resources.groundPlaneGeo}
+        material={resources.groundShadowMat}
       />
       <mesh
-        ref={outerCageRef}
-        geometry={resources.outerGeo}
-        material={resources.outerCageMat}
-      />
-      <mesh
-        ref={knotRef}
-        geometry={resources.knotGeo}
-        material={resources.knotMat}
-      />
-      <mesh
-        ref={ringRef}
-        geometry={resources.ringGeo}
-        material={resources.ringMat}
-        rotation={[Math.PI / 2.7, 0.35, 0]}
-      />
-      <points
-        ref={particlesRef}
-        geometry={resources.particlesGeo}
-        material={resources.particlesMat}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -2.04, 0]}
+        receiveShadow
+        geometry={resources.floorRingGeo}
+        material={resources.floorRingMat}
       />
     </group>
   );
@@ -361,7 +472,8 @@ export function HeroScene3D() {
         className="relative h-full w-full select-none"
       >
         <Canvas
-          dpr={[1, 1.75]}
+          shadows={{ enabled: true, type: THREE.PCFShadowMap }}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0, 6.2], fov: 42 }}
           gl={{
             antialias: true,
@@ -374,11 +486,6 @@ export function HeroScene3D() {
           className="h-full w-full"
         >
           <ambientLight intensity={isDark ? 0.45 : 0.65} />
-          <directionalLight
-            position={[4, 5, 5]}
-            intensity={isDark ? 1.35 : 1.1}
-            color={isDark ? '#a7b6ff' : '#dbe5ff'}
-          />
           <pointLight
             position={[-4, -3, 3]}
             intensity={isDark ? 0.9 : 0.75}
