@@ -20,7 +20,19 @@ import { PERSONAL_INFO, PROJECTS_DATA } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
 import { cn } from '../utils/cn.ts';
 
-const DEFAULT_TITLE = `${PERSONAL_INFO.name} | Software Developer & Full Stack Engineer`;
+const DEFAULT_TITLE = `${PERSONAL_INFO.name} | Software Engineer & Full Stack Developer`;
+const DEFAULT_DESCRIPTION =
+  'Portfolio of Vansh Jindal — Computer Science Engineer, Full Stack Developer, and Problem Solver crafting scalable backend architectures, interactive web platforms, and practical AI products.';
+const DEFAULT_OG_TITLE = `${PERSONAL_INFO.name} | Software Engineer & Full Stack Developer`;
+const DEFAULT_OG_DESCRIPTION =
+  'I build digital experiences & engineer real-world solutions. Full-stack systems, distributed patterns, and applied AI.';
+
+function setMetaContent(selector: string, content: string): void {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
 
 /**
  * Dedicated technical case study page for `/projects/:slug`.
@@ -55,13 +67,29 @@ export function ProjectDetailPage() {
 
   useEffect(() => {
     if (project) {
-      document.title = `${project.shortTitle} | ${PERSONAL_INFO.name}`;
+      const pageTitle = `${project.shortTitle} | ${PERSONAL_INFO.name}`;
+      const pageDescription = `${project.title} — ${project.tagline}`;
+      document.title = pageTitle;
+      setMetaContent('meta[name="description"]', pageDescription);
+      setMetaContent('meta[property="og:title"]', pageTitle);
+      setMetaContent('meta[property="og:description"]', project.tagline);
+      setMetaContent('meta[name="twitter:title"]', pageTitle);
+      setMetaContent('meta[name="twitter:description"]', project.tagline);
     } else {
       document.title = `Project Not Found | ${PERSONAL_INFO.name}`;
+      setMetaContent(
+        'meta[name="description"]',
+        `Requested project case study could not be found in ${PERSONAL_INFO.name}'s portfolio.`
+      );
     }
 
     return () => {
       document.title = DEFAULT_TITLE;
+      setMetaContent('meta[name="description"]', DEFAULT_DESCRIPTION);
+      setMetaContent('meta[property="og:title"]', DEFAULT_OG_TITLE);
+      setMetaContent('meta[property="og:description"]', DEFAULT_OG_DESCRIPTION);
+      setMetaContent('meta[name="twitter:title"]', DEFAULT_OG_TITLE);
+      setMetaContent('meta[name="twitter:description"]', DEFAULT_OG_DESCRIPTION);
     };
   }, [project]);
 
