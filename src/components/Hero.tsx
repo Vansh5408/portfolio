@@ -266,7 +266,8 @@ export function Hero({ introReady = true }: HeroProps) {
 
             <div className="flex items-center gap-2.5 font-mono text-xs text-ink-secondary sm:text-sm">
               <span className="text-ink-dim uppercase tracking-widest">Role //</span>
-              <div className="relative h-6 overflow-hidden">
+              <span className="sr-only">{PERSONAL_INFO.cyclingRoles.join(', ')}</span>
+              <div aria-hidden="true" className="relative h-6 overflow-hidden">
                 {prefersReducedMotion ? (
                   <span className="inline-block font-medium text-accent-glow">
                     {currentRole}

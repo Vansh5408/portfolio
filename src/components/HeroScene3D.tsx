@@ -432,8 +432,10 @@ export function HeroScene3D() {
   const prefersReducedMotion = useReducedMotionSafe();
   const { isDark } = useTheme();
   const [webGLReady, setWebGLReady] = useState<boolean>(() => supportsWebGL());
+  const [contextLost, setContextLost] = useState<boolean>(false);
   const pointerRef = useRef<PointerOffset>({ x: 0, y: 0 });
   const glRef = useRef<THREE.WebGLRenderer | null>(null);
+  const contextCleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setWebGLReady(supportsWebGL());
@@ -456,6 +458,8 @@ export function HeroScene3D() {
 
   useEffect(() => {
     return () => {
+      contextCleanupRef.current?.();
+      contextCleanupRef.current = null;
       glRef.current?.dispose();
       glRef.current = null;
     };
@@ -471,6 +475,7 @@ export function HeroScene3D() {
         aria-hidden="true"
         className="relative h-full w-full select-none"
       >
+        {contextLost && <HeroSceneFallback />}
         <Canvas
           shadows={{ enabled: true, type: THREE.PCFShadowMap }}
           dpr={[1, 1.5]}
@@ -481,9 +486,28 @@ export function HeroScene3D() {
             powerPreference: 'high-performance',
           }}
           onCreated={({ gl }) => {
+            contextCleanupRef.current?.();
             glRef.current = gl;
+            const canvas = gl.domElement;
+
+            const handleContextLost = (event: Event) => {
+              event.preventDefault();
+              setContextLost(true);
+            };
+
+            const handleContextRestored = () => {
+              setContextLost(false);
+            };
+
+            canvas.addEventListener('webglcontextlost', handleContextLost);
+            canvas.addEventListener('webglcontextrestored', handleContextRestored);
+
+            contextCleanupRef.current = () => {
+              canvas.removeEventListener('webglcontextlost', handleContextLost);
+              canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+            };
           }}
-          className="h-full w-full"
+          className={contextLost ? 'hidden h-full w-full' : 'h-full w-full'}
         >
           <ambientLight intensity={isDark ? 0.45 : 0.65} />
           <pointLight
