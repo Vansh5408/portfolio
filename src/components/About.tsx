@@ -210,7 +210,7 @@ export function About() {
             ref={headingRef}
             id="about-heading"
             aria-label="Not just code. I build solutions."
-            className="display-section max-w-4xl text-4xl text-ink uppercase sm:text-5xl lg:text-6xl"
+            className="display-section max-w-4xl text-3xl text-ink uppercase sm:text-5xl lg:text-6xl"
           >
             NOT JUST CODE. I BUILD SOLUTIONS.
           </h2>
@@ -231,6 +231,8 @@ export function About() {
                 <img
                   src={vanshPortrait}
                   alt="Vansh Jindal — Software Developer & B.Tech CSE Undergraduate"
+                  width={1600}
+                  height={1600}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-[50%_15%] contrast-[1.03] saturate-[0.88] transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.02] group-hover:saturate-100"
@@ -246,7 +248,7 @@ export function About() {
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_48%,rgba(6,6,8,0.52)_100%)]"
                 />
 
-                <figcaption className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 bg-[#09090d]/82 px-4 py-3 backdrop-blur-md">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 bg-[#09090d]/85 px-4 py-3 backdrop-blur-md">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#f3f1eb] uppercase">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#4f6eff]" aria-hidden="true" />
                     PORTRAIT // VANSH JINDAL
@@ -328,7 +330,7 @@ export function About() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-[11px] text-ink-dim">
+                            <span className="font-mono text-[11px] text-ink-secondary">
                               0{index + 1}
                             </span>
                             <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
