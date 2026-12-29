@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, Code2, Download, Mail, Moon, Sun, X } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData.ts';
@@ -13,13 +13,18 @@ export interface FullScreenMenuProps {
   onClose: () => void;
   activeId: string;
   onNavigate: (id: string) => void;
+  returnFocusRef?: RefObject<HTMLButtonElement | null>;
 }
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function FullScreenMenu({
   isOpen,
   onClose,
   activeId,
   onNavigate,
+  returnFocusRef,
 }: FullScreenMenuProps) {
   const prefersReducedMotion = useReducedMotionSafe();
   const { isDark, toggleTheme } = useTheme();
@@ -27,26 +32,78 @@ export function FullScreenMenu({
   const overlayRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef<boolean>(false);
+  const shouldRestoreFocusRef = useRef<boolean>(true);
 
   useEffect(() => {
     if (isOpen) {
+      shouldRestoreFocusRef.current = true;
+      if (!wasOpenRef.current) {
+        previousFocusRef.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      }
+      wasOpenRef.current = true;
       stop();
       closeBtnRef.current?.focus();
     } else {
       start();
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        if (shouldRestoreFocusRef.current) {
+          const restoreTarget =
+            returnFocusRef?.current ?? previousFocusRef.current;
+          if (restoreTarget && restoreTarget.isConnected) {
+            window.requestAnimationFrame(() =>
+              restoreTarget.focus({ preventScroll: true })
+            );
+          }
+        }
+      }
     }
 
     return () => {
       start();
     };
-  }, [isOpen, stop, start]);
+  }, [isOpen, stop, start, returnFocusRef]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab' && overlayRef.current) {
+        const focusable = Array.from(
+          overlayRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !overlayRef.current.contains(document.activeElement)
+          ) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !overlayRef.current.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -173,6 +230,7 @@ export function FullScreenMenu({
                   }}
                   type="button"
                   onClick={() => {
+                    shouldRestoreFocusRef.current = false;
                     start();
                     onClose();
                     onNavigate(link.id);

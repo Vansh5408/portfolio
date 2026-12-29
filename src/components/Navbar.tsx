@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Download, Moon, Sun } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData.ts';
@@ -21,6 +21,7 @@ export function Navbar() {
     refreshKey: location.pathname,
   });
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const isHomePage = location.pathname === '/';
   const activeId = location.pathname.startsWith('/projects')
@@ -97,9 +98,9 @@ export function Navbar() {
                   <a
                     href={link.id === 'home' ? '/#home' : `/#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'relative inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium tracking-wide transition-colors lg:px-3 lg:text-[13px]',
+                      'relative inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas lg:px-3 lg:text-[13px]',
                       isActive
                         ? 'text-ink'
                         : 'text-ink-secondary hover:text-ink'
@@ -164,12 +165,13 @@ export function Navbar() {
 
             <Magnetic strength={0.22}>
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-expanded={menuOpen}
                 aria-controls="fullscreen-nav-menu"
                 aria-label={menuOpen ? 'Close full-screen menu' : 'Open full-screen menu'}
-                className="group inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border-subtle bg-elevated px-2.5 font-mono text-[11px] font-medium tracking-widest text-ink uppercase transition-colors hover:border-border-hover hover:bg-surface lg:px-3"
+                className="group inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border-subtle bg-elevated px-2.5 font-mono text-[11px] font-medium tracking-widest text-ink uppercase transition-colors hover:border-border-hover hover:bg-surface focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas lg:px-3"
               >
                 <span className="flex flex-col gap-1" aria-hidden="true">
                   <span className="block h-[1.5px] w-3.5 bg-ink transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -187,6 +189,7 @@ export function Navbar() {
         onClose={() => setMenuOpen(false)}
         activeId={activeId}
         onNavigate={navigateToSection}
+        returnFocusRef={menuButtonRef}
       />
     </>
   );
