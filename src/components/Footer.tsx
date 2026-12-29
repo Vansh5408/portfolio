@@ -103,6 +103,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => scrollTo(0)}
+              data-cursor="pointer"
               aria-label="Back to top"
               className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-ink uppercase transition-colors hover:border-border-hover hover:bg-surface"
             >
@@ -121,6 +122,7 @@ export function Footer() {
                   <a
                     href={`/#${link.id}`}
                     onClick={(e) => handleLinkClick(e, link.id)}
+                    data-cursor="pointer"
                     className="text-xs font-medium text-ink-secondary transition-colors hover:text-ink"
                   >
                     {link.label}
@@ -141,6 +143,7 @@ export function Footer() {
                   title={item.label}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
+                  data-cursor="pointer"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-elevated text-ink-secondary transition-colors hover:border-border-hover hover:text-ink"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

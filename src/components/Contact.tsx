@@ -28,7 +28,12 @@ import Magnetic from './Magnetic.tsx';
 gsap.registerPlugin(ScrollTrigger);
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MIN_NAME_LENGTH = 2;
+const MAX_NAME_LENGTH = 80;
+const MIN_SUBJECT_LENGTH = 3;
+const MAX_SUBJECT_LENGTH = 140;
 const MIN_MESSAGE_LENGTH = 15;
+const MAX_MESSAGE_LENGTH = 2000;
 
 interface FormValues {
   name: string;
@@ -118,8 +123,10 @@ function validateContactForm(values: FormValues): Partial<Record<FormField, stri
 
   if (!name) {
     errors.name = 'Name is required.';
-  } else if (name.length < 2) {
-    errors.name = 'Please enter at least 2 characters.';
+  } else if (name.length < MIN_NAME_LENGTH) {
+    errors.name = `Please enter at least ${MIN_NAME_LENGTH} characters.`;
+  } else if (name.length > MAX_NAME_LENGTH) {
+    errors.name = `Please keep your name under ${MAX_NAME_LENGTH} characters.`;
   }
 
   if (!email) {
@@ -130,8 +137,10 @@ function validateContactForm(values: FormValues): Partial<Record<FormField, stri
 
   if (!subject) {
     errors.subject = 'Subject is required.';
-  } else if (subject.length < 3) {
-    errors.subject = 'Please enter a subject of at least 3 characters.';
+  } else if (subject.length < MIN_SUBJECT_LENGTH) {
+    errors.subject = `Please enter a subject of at least ${MIN_SUBJECT_LENGTH} characters.`;
+  } else if (subject.length > MAX_SUBJECT_LENGTH) {
+    errors.subject = `Please keep the subject under ${MAX_SUBJECT_LENGTH} characters.`;
   }
 
   if (!message) {
@@ -140,6 +149,8 @@ function validateContactForm(values: FormValues): Partial<Record<FormField, stri
     errors.message = `Please write at least ${MIN_MESSAGE_LENGTH} characters (${
       MIN_MESSAGE_LENGTH - message.length
     } more needed).`;
+  } else if (message.length > MAX_MESSAGE_LENGTH) {
+    errors.message = `Please keep your message under ${MAX_MESSAGE_LENGTH} characters.`;
   }
 
   return errors;
@@ -162,6 +173,7 @@ export function Contact() {
 
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [touched, setTouched] = useState<Partial<Record<FormField, boolean>>>({});
+  const [submitAttempted, setSubmitAttempted] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [copiedDraft, setCopiedDraft] = useState<boolean>(false);
   const [submittedDraft, setSubmittedDraft] = useState<SubmittedDraft | null>(null);
@@ -230,6 +242,7 @@ export function Contact() {
   }, [prefersReducedMotion]);
 
   const errors = validateContactForm(values);
+  const errorCount = Object.keys(errors).length;
   const showError = (field: FormField) =>
     touched[field] ? errors[field] : undefined;
 
@@ -241,6 +254,7 @@ export function Contact() {
     };
 
   const handleBlur = (field: FormField) => () => {
+    setValues((prev) => ({ ...prev, [field]: prev[field].trim() }));
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
 
@@ -263,30 +277,33 @@ export function Contact() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const trimmedValues: FormValues = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      subject: values.subject.trim(),
+      message: values.message.trim(),
+    };
+    setValues(trimmedValues);
     setTouched({ name: true, email: true, subject: true, message: true });
 
-    const validationErrors = validateContactForm(values);
-    if (validationErrors.name) {
-      nameRef.current?.focus();
-      return;
-    }
-    if (validationErrors.email) {
-      emailRef.current?.focus();
-      return;
-    }
-    if (validationErrors.subject) {
-      subjectRef.current?.focus();
-      return;
-    }
-    if (validationErrors.message) {
-      messageRef.current?.focus();
+    const validationErrors = validateContactForm(trimmedValues);
+    if (Object.keys(validationErrors).length > 0) {
+      setSubmitAttempted(true);
+      if (validationErrors.name) {
+        nameRef.current?.focus();
+      } else if (validationErrors.email) {
+        emailRef.current?.focus();
+      } else if (validationErrors.subject) {
+        subjectRef.current?.focus();
+      } else if (validationErrors.message) {
+        messageRef.current?.focus();
+      }
       return;
     }
 
-    const name = values.name.trim();
-    const email = values.email.trim();
-    const subject = values.subject.trim();
-    const message = values.message.trim();
+    setSubmitAttempted(false);
+
+    const { name, email, subject, message } = trimmedValues;
 
     const formattedBody = [
       'Hi Vansh,',
@@ -325,6 +342,7 @@ export function Contact() {
     setSubmittedDraft(null);
     setValues(INITIAL_VALUES);
     setTouched({});
+    setSubmitAttempted(false);
     setCopiedDraft(false);
   };
 
@@ -359,7 +377,7 @@ export function Contact() {
             ref={headingRef}
             id="contact-heading"
             aria-label="Have an idea? Let's build it."
-            className="display-section shadow-inflect-text max-w-4xl text-4xl text-ink uppercase sm:text-5xl lg:text-6xl"
+            className="display-section shadow-inflect-text max-w-4xl text-3xl text-ink uppercase sm:text-5xl lg:text-6xl"
           >
             HAVE AN IDEA? LET&apos;S BUILD IT.
           </h2>
@@ -399,14 +417,18 @@ export function Contact() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copiedEmail
+                    ? `Email address ${PERSONAL_INFO.email} copied to clipboard.`
+                    : ''}
+                </span>
                 <Magnetic strength={0.22}>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     data-cursor="copy"
-                    aria-live="polite"
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors',
+                      'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors',
                       copiedEmail
                         ? 'border-emerald-600/40 bg-emerald-500/12 text-emerald-700 dark:border-emerald-500/45 dark:bg-emerald-500/12 dark:text-emerald-300'
                         : 'border-border-subtle bg-surface text-ink hover:border-border-hover'
@@ -428,7 +450,7 @@ export function Contact() {
 
                 <a
                   href={PERSONAL_INFO.socials.email}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink-secondary transition-colors hover:border-border-hover hover:text-ink"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-subtle bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink-secondary transition-colors hover:border-border-hover hover:text-ink"
                 >
                   <span>Open Mail App</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -579,13 +601,18 @@ export function Contact() {
                     </pre>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                    <span className="sr-only" role="status" aria-live="polite">
+                      {copiedDraft
+                        ? 'Formatted email draft copied to clipboard.'
+                        : ''}
+                    </span>
                     <button
                       type="button"
                       onClick={handleCopyDraft}
                       data-cursor="copy"
                       className={cn(
-                        'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
+                        'inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors sm:w-auto',
                         copiedDraft
                           ? 'border border-emerald-600/40 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500/45 dark:text-emerald-300'
                           : 'bg-accent text-[#f8f9ff] hover:bg-accent-glow'
@@ -606,7 +633,7 @@ export function Contact() {
 
                     <a
                       href={submittedDraft.mailtoHref}
-                      className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-border-hover hover:text-ink"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-border-hover hover:text-ink sm:w-auto"
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>Open Email Draft</span>
@@ -615,7 +642,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleComposeAnother}
-                      className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink sm:w-auto"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Edit / New Message</span>
@@ -624,6 +651,21 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div aria-live="polite" aria-atomic="true">
+                    {submitAttempted && errorCount > 0 && (
+                      <p
+                        role="status"
+                        className="flex items-center gap-2 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-600 dark:text-red-400"
+                      >
+                        <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          Please fix {errorCount} form{' '}
+                          {errorCount === 1 ? 'error' : 'errors'} before composing draft.
+                        </span>
+                      </p>
+                    )}
+                  </div>
+
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -638,6 +680,7 @@ export function Contact() {
                         name="name"
                         type="text"
                         autoComplete="name"
+                        maxLength={MAX_NAME_LENGTH}
                         placeholder="Your name"
                         value={values.name}
                         onChange={handleChange('name')}
@@ -678,6 +721,7 @@ export function Contact() {
                         name="email"
                         type="email"
                         autoComplete="email"
+                        maxLength={160}
                         placeholder="you@example.com"
                         value={values.email}
                         onChange={handleChange('email')}
@@ -718,6 +762,7 @@ export function Contact() {
                       id="contact-subject"
                       name="subject"
                       type="text"
+                      maxLength={MAX_SUBJECT_LENGTH}
                       placeholder="Role opportunity, project collaboration, or inquiry"
                       value={values.subject}
                       onChange={handleChange('subject')}
@@ -762,6 +807,7 @@ export function Contact() {
                       id="contact-message"
                       name="message"
                       rows={5}
+                      maxLength={MAX_MESSAGE_LENGTH}
                       placeholder="Share a bit about the role, project scope, or how we can build together..."
                       value={values.message}
                       onChange={handleChange('message')}
@@ -790,15 +836,15 @@ export function Contact() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-ink-secondary">
                       Opens a prefilled draft in your email client (no backend form server).
                     </p>
 
-                    <Magnetic strength={0.22}>
+                    <Magnetic strength={0.22} className="w-full sm:w-auto">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#f8f9ff] shadow-sm transition-colors hover:bg-accent-glow focus-visible:ring-2 focus-visible:ring-accent"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#f8f9ff] shadow-sm transition-colors hover:bg-accent-glow focus-visible:ring-2 focus-visible:ring-accent sm:w-auto"
                       >
                         <Send className="h-4 w-4" aria-hidden="true" />
                         <span>Compose Email Draft</span>
