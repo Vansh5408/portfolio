@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    target: 'es2022',
+    outDir: 'dist',
     rolldownOptions: {
       output: {
         codeSplitting: {

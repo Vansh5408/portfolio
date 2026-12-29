@@ -233,8 +233,10 @@ export function About() {
                   alt="Vansh Jindal — Software Developer & B.Tech CSE Undergraduate"
                   width={1600}
                   height={1600}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   className="h-full w-full object-cover object-[50%_15%] contrast-[1.03] saturate-[0.88] transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.02] group-hover:saturate-100"
                 />
 

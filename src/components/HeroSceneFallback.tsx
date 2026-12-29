@@ -11,6 +11,7 @@ export function HeroSceneFallback() {
       <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-accent/15 blur-3xl sm:h-96 sm:w-96" />
       <svg
         viewBox="0 0 400 400"
+        shapeRendering="geometricPrecision"
         className="h-[300px] w-[300px] sm:h-[380px] sm:w-[380px]"
         fill="none"
       >
