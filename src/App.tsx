@@ -1,16 +1,13 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import CustomCursor from './components/CustomCursor.tsx';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
 import Footer from './components/Footer.tsx';
 import Navbar from './components/Navbar.tsx';
-import Preloader from './components/Preloader.tsx';
 import { useSmoothScroll } from './context/SmoothScrollContext.tsx';
 import { useReducedMotionSafe } from './hooks/useReducedMotionSafe.ts';
 import HomePage from './pages/HomePage.tsx';
-import { initShadowInflection } from './utils/shadowInflection.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,30 +17,7 @@ export function App() {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotionSafe();
   const { lenis, scrollTo } = useSmoothScroll();
-
-  const [introReady, setIntroReady] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    const isDetailDeepLink = window.location.pathname.startsWith('/projects/');
-    return prefersReducedMotion || isDetailDeepLink;
-  });
-
   const prevPathRef = useRef<string>(location.pathname);
-
-  const handlePreloaderComplete = useCallback(() => {
-    setIntroReady(true);
-    window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-      lenis?.resize();
-    });
-  }, [lenis]);
-
-  useEffect(() => {
-    if (prefersReducedMotion && !introReady) {
-      setIntroReady(true);
-    }
-  }, [prefersReducedMotion, introReady]);
-
-  useEffect(() => initShadowInflection(), []);
 
   useEffect(() => {
     const pathChanged = prevPathRef.current !== location.pathname;
@@ -77,7 +51,7 @@ export function App() {
               ScrollTrigger.refresh();
               lenis?.resize();
               scrollTo(`#${targetId}`, {
-                offset: targetId === 'projects' ? -64 : -72,
+                offset: -68,
                 immediate: prefersReducedMotion,
                 duration: 0.75,
               });
@@ -114,15 +88,11 @@ export function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-canvas text-ink">
-      <div aria-hidden="true" className="grain-overlay" />
-
-      {!introReady && <Preloader onComplete={handlePreloaderComplete} />}
-
-      <CustomCursor />
+      <div aria-hidden="true" className="paper-grain" />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#f8f9ff]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#fbf9f4]"
       >
         Skip to main content
       </a>
@@ -135,9 +105,9 @@ export function App() {
             fallback={<main id="main-content" className="min-h-screen bg-canvas text-ink" />}
           >
             <Routes>
-              <Route path="/" element={<HomePage introReady={introReady} />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="*" element={<HomePage introReady={introReady} />} />
+              <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

@@ -1,20 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Cpu,
-  ExternalLink,
-  Layers,
-  Lightbulb,
-  Target,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { useSmoothScroll } from '../context/SmoothScrollContext.tsx';
 import type { ProjectItem } from '../data/portfolioData.ts';
-import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
-import { cn } from '../utils/cn.ts';
 import ProjectPreview, { GitHubIcon } from './ProjectPreview.tsx';
 
 export interface ProjectModalProps {
@@ -22,16 +10,8 @@ export interface ProjectModalProps {
   onClose: () => void;
 }
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-/**
- * Accessible project inspection dialog pausing Lenis smooth scroll while open,
- * supporting Escape dismissal, backdrop click, Tab focus trap, and focus restoration.
- */
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const prefersReducedMotion = useReducedMotionSafe();
   const { stop, start } = useSmoothScroll();
-
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -91,255 +71,149 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     };
   }, [project, onClose, stop, start]);
 
+  if (!project) return null;
+
   return (
-    <AnimatePresence>
-      {project && (
-        <motion.div
-          key="project-modal-backdrop"
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={
-            prefersReducedMotion
-              ? { opacity: 0, transition: { duration: 0 } }
-              : { opacity: 0, transition: { duration: 0.15 } }
-          }
-          transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              onClose();
-            }
-          }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0b0f]/55 p-4 backdrop-blur-md sm:p-6 dark:bg-[#060608]/80"
-        >
-          <motion.div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`modal-title-${project.id}`}
-            aria-describedby={`modal-desc-${project.id}`}
-            data-lenis-prevent
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : {
-                    opacity: 0,
-                    y: 8,
-                    scale: 0.99,
-                    transition: { duration: 0.15, ease: 'easeOut' },
-                  }
-            }
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.26,
-              ease: EASE_OUT_EXPO,
-            }}
-            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-border-subtle bg-elevated shadow-2xl"
+    <div
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#151311]/55 p-4 backdrop-blur-sm sm:p-6 dark:bg-[#090807]/75"
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`modal-title-${project.id}`}
+        aria-describedby={`modal-desc-${project.id}`}
+        data-lenis-prevent
+        className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-rule-strong bg-canvas shadow-2xl"
+      >
+        {/* Header */}
+        <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-5 sm:px-8">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.1em] uppercase">
+              <span className="tabular-nums text-accent">{project.number}</span>
+              <span className="text-rule-strong">/</span>
+              <span className="text-ink-muted">{project.category}</span>
+            </div>
+
+            <h3
+              id={`modal-title-${project.id}`}
+              className="mt-2 font-display text-[1.85rem] leading-[1.08] text-ink sm:text-[2.2rem]"
+            >
+              {project.title}
+            </h3>
+            <p
+              id={`modal-desc-${project.id}`}
+              className="mt-1.5 text-sm leading-relaxed text-ink-secondary"
+            >
+              {project.tagline}
+            </p>
+          </div>
+
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close project specification"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-ink-secondary transition-colors hover:text-ink"
           >
-            {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-border-subtle px-6 py-5">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-semibold text-accent-glow">
-                    {project.number}
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 space-y-8 overflow-y-auto px-6 py-6 sm:px-8 sm:py-7">
+          <ProjectPreview
+            previewType={project.previewType}
+            title={project.shortTitle}
+            variant="detail"
+          />
+
+          {/* Verified Spec Row */}
+          <dl className="grid grid-cols-3 divide-x divide-rule border-y border-rule">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="px-3 py-3.5 first:pl-0 sm:px-4">
+                <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-muted uppercase">
+                  {metric.label}
+                </dt>
+                <dd className="mt-1 font-mono text-sm font-medium tabular-nums text-ink">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Problem / Solution Split */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+            <div>
+              <h4 className="kicker mb-2">Problem</h4>
+              <p className="text-sm leading-[1.68] text-ink-secondary">
+                {project.problemStatement}
+              </p>
+            </div>
+            <div>
+              <h4 className="kicker mb-2">Solution</h4>
+              <p className="text-sm leading-[1.68] text-ink-secondary">
+                {project.solution}
+              </p>
+            </div>
+          </div>
+
+          {/* Technical Architecture */}
+          <div className="border-t border-rule pt-6">
+            <h4 className="kicker mb-4">Technical Architecture</h4>
+            <ol className="divide-y divide-rule border-y border-rule">
+              {project.technicalArchitecture.map((note, idx) => (
+                <li
+                  key={note}
+                  className="flex items-baseline gap-4 py-3.5 text-sm leading-relaxed text-ink-secondary"
+                >
+                  <span className="shrink-0 font-mono text-xs tabular-nums text-accent">
+                    0{idx + 1}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary">
-                    {project.category}
-                  </span>
-                  {project.featured && (
-                    <span className="inline-flex items-center rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent-glow">
-                      Featured System
-                    </span>
-                  )}
-                </div>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-                <h3
-                  id={`modal-title-${project.id}`}
-                  className="mt-2.5 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl"
-                >
-                  {project.title}
-                </h3>
-                <p
-                  id={`modal-desc-${project.id}`}
-                  className="mt-1 text-sm text-ink-secondary"
-                >
-                  {project.tagline}
-                </p>
-              </div>
+          {/* Stack Line */}
+          <div>
+            <h4 className="kicker mb-2">Stack</h4>
+            <p className="font-mono text-xs leading-relaxed text-ink-secondary">
+              {project.techStack.join(' · ')}
+            </p>
+          </div>
+        </div>
 
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={onClose}
-                aria-label="Close project details"
-                className={cn(
-                  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface text-ink-secondary transition-colors',
-                  'hover:border-border-hover hover:text-ink'
-                )}
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+        {/* Footer Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule bg-linen px-6 py-4 sm:px-8">
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition-colors hover:text-accent"
+          >
+            <GitHubIcon className="h-4 w-4" />
+            <span>View source on GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
 
-            {/* Scrollable Body */}
-            <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
-              <ProjectPreview
-                previewType={project.previewType}
-                title={project.shortTitle}
-                variant="detail"
-              />
-
-              {/* Metrics */}
-              {project.metrics.length > 0 && (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  {project.metrics.map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="rounded-xl border border-border-subtle bg-surface px-4 py-3"
-                    >
-                      <p className="font-mono text-[11px] text-ink-dim">
-                        {metric.label}
-                      </p>
-                      <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
-                        {metric.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Problem Statement & Solution */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-border-subtle bg-surface/80 p-4">
-                  <h4 className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-dim uppercase">
-                    <Target className="h-3.5 w-3.5 text-accent-glow" aria-hidden="true" />
-                    <span>Problem Statement</span>
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {project.problemStatement}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-border-subtle bg-surface/80 p-4">
-                  <h4 className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-dim uppercase">
-                    <Lightbulb className="h-3.5 w-3.5 text-accent-glow" aria-hidden="true" />
-                    <span>Solution</span>
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {project.solution}
-                  </p>
-                </div>
-              </div>
-
-              {/* Technical Architecture */}
-              <div>
-                <h4 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
-                  <Layers className="h-3.5 w-3.5 text-accent-glow" aria-hidden="true" />
-                  <span>Technical Architecture</span>
-                </h4>
-                <ul className="mt-3 space-y-2.5">
-                  {project.technicalArchitecture.map((note, idx) => (
-                    <li
-                      key={note}
-                      className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface/70 px-4 py-3 text-sm leading-relaxed text-ink-secondary"
-                    >
-                      <span className="mt-0.5 font-mono text-xs font-semibold text-accent-glow">
-                        0{idx + 1}
-                      </span>
-                      <span>{note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Key Features */}
-              <div>
-                <h4 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-accent-glow" aria-hidden="true" />
-                  <span>Key Features</span>
-                </h4>
-                <ul className="mt-3 space-y-2">
-                  {project.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
-                    >
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Technology Stack */}
-              <div>
-                <h4 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
-                  <Cpu className="h-3.5 w-3.5 text-ink-dim" aria-hidden="true" />
-                  <span>Technology Stack</span>
-                </h4>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Footer CTAs */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle bg-surface/90 px-6 py-4">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    'inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-4 py-2 text-xs font-medium text-ink transition-colors',
-                    'hover:border-border-hover hover:bg-surface'
-                  )}
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  <span>GitHub Repository</span>
-                </a>
-
-                {Boolean(project.liveUrl) && project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      'inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 py-2 text-xs font-medium text-accent-glow transition-colors',
-                      'hover:bg-accent/25'
-                    )}
-                  >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    <span>Live Demo</span>
-                  </a>
-                )}
-              </div>
-
-              <Link
-                to={`/projects/${project.slug}`}
-                onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-[#f8f9ff] transition-colors hover:bg-accent-glow"
-              >
-                <span>Open Case Study</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          <Link
+            to={`/projects/${project.slug}`}
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-[2px] bg-ink px-5 py-2.5 text-xs font-medium text-canvas transition-colors hover:bg-accent hover:text-[#fbf9f4]"
+          >
+            <span>Open full case study</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 

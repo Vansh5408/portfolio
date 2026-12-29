@@ -3,29 +3,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import { useSmoothScroll } from '../context/SmoothScrollContext.tsx';
 import Hero from '../components/Hero.tsx';
+import Projects from '../components/Projects.tsx';
 import About from '../components/About.tsx';
 import Skills from '../components/Skills.tsx';
-import Projects from '../components/Projects.tsx';
 import Achievements from '../components/Achievements.tsx';
 import Journey from '../components/Journey.tsx';
 import Contact from '../components/Contact.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export interface HomePageProps {
-  introReady?: boolean;
-}
-
-function SectionDivider() {
-  return (
-    <div
-      aria-hidden="true"
-      className="hairline-divider mx-auto max-w-7xl px-4 sm:px-6"
-    />
-  );
-}
-
-export function HomePage({ introReady = true }: HomePageProps) {
+export function HomePage() {
   const { lenis } = useSmoothScroll();
 
   useEffect(() => {
@@ -50,22 +37,16 @@ export function HomePage({ introReady = true }: HomePageProps) {
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
     };
-  }, [introReady, lenis]);
+  }, [lenis]);
 
   return (
     <main id="main-content" className="relative overflow-x-clip">
-      <Hero introReady={introReady} />
-      <SectionDivider />
-      <About />
-      <SectionDivider />
-      <Skills />
-      <SectionDivider />
+      <Hero />
       <Projects />
-      <SectionDivider />
+      <About />
+      <Skills />
       <Achievements />
-      <SectionDivider />
       <Journey />
-      <SectionDivider />
       <Contact />
     </main>
   );

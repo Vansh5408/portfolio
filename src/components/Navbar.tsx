@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Download, Moon, Sun } from 'lucide-react';
+import { ArrowDownToLine, Moon, Sun } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData.ts';
 import { useScrollProgress, useSmoothScroll } from '../context/SmoothScrollContext.tsx';
 import { useScrollSpy } from '../hooks/useScrollSpy.ts';
 import { useTheme } from '../hooks/useTheme.ts';
 import { cn } from '../utils/cn.ts';
 import FullScreenMenu from './FullScreenMenu.tsx';
-import Magnetic from './Magnetic.tsx';
 
-const SECTION_IDS = NAV_LINKS.map((link) => link.id);
+const SECTION_IDS = ['home', ...NAV_LINKS.map((link) => link.id)];
+
+const HEADER_LINKS = NAV_LINKS.filter((link) => link.id !== 'journey');
 
 export function Navbar() {
   const location = useLocation();
@@ -44,7 +45,7 @@ export function Navbar() {
       return;
     }
 
-    scrollTo(`#${id}`, { offset: id === 'projects' ? -64 : -72 });
+    scrollTo(`#${id}`, { offset: -68 });
     window.history.replaceState(null, '', `#${id}`);
   };
 
@@ -55,131 +56,109 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 glass-surface">
-        {/* Top 1.5px Electric Cobalt Scroll Progress Bar */}
+      <header className="sticky top-0 z-40 nav-frosted">
+        {/* 2px Editorial Reading Progress Hairline (JS synced for smooth scroll parity) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 left-0 h-[1.5px] bg-transparent"
+          className="pointer-events-none absolute top-0 right-0 left-0 h-[2px] bg-transparent"
         >
           <div
-            className="h-full w-full origin-left bg-gradient-to-r from-accent via-accent-glow to-accent transition-transform duration-75 ease-out"
+            className="reading-progress-fill h-full w-full transition-transform duration-75 ease-out"
             style={{ transform: `scaleX(${scrollProgress})` }}
           />
         </div>
 
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 md:px-5 lg:px-6"
+          className="editorial-container flex h-16 items-center justify-between gap-4"
         >
-          {/* Architectural VJ. Mark */}
+          {/* Typographic Wordmark */}
           <a
             href="/#home"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-1 py-1 text-sm font-semibold tracking-tight text-ink transition-colors hover:text-ink"
+            className="inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap font-display text-[1.45rem] leading-none tracking-[-0.02em] text-ink transition-colors hover:text-accent"
             aria-label="Vansh Jindal — Home"
           >
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-elevated font-mono text-xs font-semibold text-ink transition-colors group-hover:border-border-hover">
-              VJ<span className="text-accent">.</span>
-            </span>
-            <span className="hidden whitespace-nowrap font-display text-sm font-semibold tracking-tight text-ink lg:inline">
-              {PERSONAL_INFO.name}
-            </span>
+            <span>Vansh Jindal</span>
+            <span className="text-accent" aria-hidden="true">.</span>
           </a>
 
-          {/* Desktop Compact Editorial Links */}
+          {/* Primary Single-Line Links */}
           <ul
-            className="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1"
+            className="hidden shrink-0 items-center gap-6 md:flex lg:gap-7"
             role="list"
           >
-            {NAV_LINKS.map((link) => {
+            {HEADER_LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (
                 <li key={link.id}>
                   <a
-                    href={link.id === 'home' ? '/#home' : `/#${link.id}`}
+                    href={`/#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'relative inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas lg:px-3 lg:text-[13px]',
+                      'relative inline-flex items-center whitespace-nowrap py-1 text-[13px] font-medium tracking-[0.01em] transition-colors',
                       isActive
                         ? 'text-ink'
                         : 'text-ink-secondary hover:text-ink'
                     )}
                   >
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-2 bottom-0.5 h-[1.5px] rounded-full bg-accent lg:inset-x-3"
-                      />
-                    )}
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-250 ease-out',
+                        isActive ? 'scale-x-100' : 'scale-x-0'
+                      )}
+                    />
                   </a>
                 </li>
               );
             })}
           </ul>
 
-          {/* Right Actions: Magnetic Resume + Theme Toggle + MENU Trigger */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <Magnetic strength={0.22}>
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                download={PERSONAL_INFO.resumeFilename}
-                className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-subtle bg-elevated px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-ink uppercase transition-colors hover:border-border-hover hover:bg-surface sm:inline-flex lg:px-3"
-              >
-                <Download className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                <span>Resume</span>
-              </a>
-            </Magnetic>
+          {/* Right Utility Actions */}
+          <div className="flex shrink-0 items-center gap-4">
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              download={PERSONAL_INFO.resumeFilename}
+              className="hidden items-center gap-1.5 whitespace-nowrap font-mono text-[11px] font-medium tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent sm:inline-flex"
+            >
+              <span>Résumé</span>
+              <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
 
-            <Magnetic strength={0.22}>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                aria-pressed={isDark}
-                data-cursor="pointer"
-                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-elevated text-ink-secondary transition-colors hover:border-border-hover hover:bg-surface hover:text-ink"
-              >
-                <Sun
-                  className={cn(
-                    'h-4 w-4 text-accent-glow transition-[opacity,transform] duration-200',
-                    isDark
-                      ? 'scale-100 rotate-0 opacity-100'
-                      : 'pointer-events-none absolute scale-50 -rotate-45 opacity-0'
-                  )}
-                  aria-hidden="true"
-                />
-                <Moon
-                  className={cn(
-                    'h-4 w-4 text-accent transition-[opacity,transform] duration-200',
-                    !isDark
-                      ? 'scale-100 rotate-0 opacity-100'
-                      : 'pointer-events-none absolute scale-50 rotate-45 opacity-0'
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-            </Magnetic>
+            <span
+              aria-hidden="true"
+              className="hidden h-3.5 w-px bg-rule sm:inline-block"
+            />
 
-            <Magnetic strength={0.22}>
-              <button
-                ref={menuButtonRef}
-                type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
-                aria-expanded={menuOpen}
-                aria-controls="fullscreen-nav-menu"
-                aria-label={menuOpen ? 'Close full-screen menu' : 'Open full-screen menu'}
-                className="group inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border-subtle bg-elevated px-2.5 font-mono text-[11px] font-medium tracking-widest text-ink uppercase transition-colors hover:border-border-hover hover:bg-surface focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas lg:px-3"
-              >
-                <span className="flex flex-col gap-1" aria-hidden="true">
-                  <span className="block h-[1.5px] w-3.5 bg-ink transition-transform duration-200 group-hover:translate-x-0.5" />
-                  <span className="block h-[1.5px] w-2.5 bg-accent transition-all duration-200 group-hover:w-3.5" />
-                </span>
-                <span>MENU</span>
-              </button>
-            </Magnetic>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to warm paper light mode' : 'Switch to editorial dark mode'}
+              aria-pressed={isDark}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-ink-secondary transition-colors hover:text-ink"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="fullscreen-nav-menu"
+              aria-label={menuOpen ? 'Close navigation index' : 'Open navigation index'}
+              className="inline-flex items-center whitespace-nowrap border-b border-rule-strong pb-0.5 font-mono text-[11px] font-medium tracking-[0.1em] text-ink uppercase transition-colors hover:border-accent hover:text-accent md:hidden lg:inline-flex"
+            >
+              Index
+            </button>
           </div>
         </nav>
       </header>

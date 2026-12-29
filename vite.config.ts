@@ -12,29 +12,9 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              name: 'three-core',
-              test: /[\\/]node_modules[\\/]three[\\/]build[\\/]three\.core/,
-              priority: 55,
-            },
-            {
-              name: 'three-vendor',
-              test: /[\\/]node_modules[\\/]three[\\/]/,
-              priority: 50,
-            },
-            {
-              name: 'r3f-vendor',
-              test: /[\\/]node_modules[\\/](@react-three|three-stdlib|troika-)[\\/]/,
-              priority: 45,
-            },
-            {
               name: 'gsap-vendor',
               test: /[\\/]node_modules[\\/]gsap[\\/]/,
               priority: 35,
-            },
-            {
-              name: 'motion-vendor',
-              test: /[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
-              priority: 30,
             },
             {
               name: 'lenis-vendor',

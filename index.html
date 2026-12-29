@@ -1,36 +1,36 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Vansh Jindal | Software Engineer &amp; Full Stack Developer</title>
+    <title>Vansh Jindal — Software Engineer &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Vansh Jindal — Computer Science Engineer, Full Stack Developer, and Problem Solver crafting scalable backend architectures, interactive web platforms, and practical AI products."
+      content="Portfolio of Vansh Jindal — Computer Science undergraduate at GLA University, Mathura, building resilient backend architectures, full-stack web applications, and applied AI tools."
     />
     <meta
       name="keywords"
-      content="Vansh Jindal, Software Engineer, Full Stack Developer, React, TypeScript, Node.js, Express, MongoDB, Three.js, GSAP, Portfolio"
+      content="Vansh Jindal, Software Engineer, Full Stack Developer, React, TypeScript, Node.js, Express, MongoDB, Portfolio"
     />
     <meta name="author" content="Vansh Jindal" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#060608" />
+    <meta name="theme-color" content="#f6f3ec" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Vansh Jindal | Software Engineer & Full Stack Developer" />
+    <meta property="og:title" content="Vansh Jindal — Software Engineer & Full-Stack Developer" />
     <meta
       property="og:description"
-      content="I build digital experiences & engineer real-world solutions. Full-stack systems, distributed patterns, and applied AI."
+      content="Engineering fault-tolerant backends, scalable APIs, and calm web interfaces."
     />
     <meta property="og:type" content="website" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Vansh Jindal | Software Engineer & Full Stack Developer" />
+    <meta name="twitter:title" content="Vansh Jindal — Software Engineer & Full-Stack Developer" />
     <meta
       name="twitter:description"
-      content="I build digital experiences & engineer real-world solutions. Full-stack systems, distributed patterns, and applied AI."
+      content="Engineering fault-tolerant backends, scalable APIs, and calm web interfaces."
     />
 
     <!-- Structured Data (Person) -->
@@ -39,7 +39,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Vansh Jindal",
-        "jobTitle": "Software Engineer & Full Stack Developer",
+        "jobTitle": "Software Engineer & Full-Stack Developer",
         "email": "mailto:vanshjindal1450@gmail.com",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
@@ -75,29 +75,29 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Typography: Space Grotesk (Display), Manrope (Body), JetBrains Mono (Code/Telemetry) -->
+    <!-- Editorial Typography: Instrument Serif (Display), Instrument Sans (Body/UI), IBM Plex Mono (Indices/Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Pre-paint theme resolution to prevent FOUC while defaulting to dark -->
+    <!-- Pre-paint theme resolution (defaults to warm archival paper light) -->
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('theme');
+          var stored = localStorage.getItem('vj-theme');
           var root = document.documentElement;
           var metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (stored === 'light') {
-            root.classList.remove('dark');
-            root.style.colorScheme = 'light';
-            if (metaTheme) metaTheme.setAttribute('content', '#f5f4ef');
-          } else {
+          if (stored === 'dark') {
             root.classList.add('dark');
             root.style.colorScheme = 'dark';
-            if (metaTheme) metaTheme.setAttribute('content', '#060608');
+            if (metaTheme) metaTheme.setAttribute('content', '#141210');
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+            if (metaTheme) metaTheme.setAttribute('content', '#f6f3ec');
           }
         } catch (e) {}
       })();

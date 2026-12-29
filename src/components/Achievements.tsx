@@ -1,31 +1,12 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  ArrowUpRight,
-  Award,
-  BadgeCheck,
-  CheckCircle2,
-  TrendingUp,
-  Trophy,
-} from 'lucide-react';
-import {
-  ACHIEVEMENTS_DATA,
-  CERTIFICATIONS_DATA,
-  type AchievementItem,
-} from '../data/portfolioData.ts';
+import { ArrowUpRight } from 'lucide-react';
+import { ACHIEVEMENTS_DATA, CERTIFICATIONS_DATA } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
-import { splitElementText, type SplitTextResult } from '../utils/splitText.ts';
-import SectionHeader from './SectionHeader.tsx';
+import { cn } from '../utils/cn.ts';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const ICON_MAP: Record<AchievementItem['iconName'], typeof Award> = {
-  Trophy,
-  Award,
-  TrendingUp,
-  CheckCircle2,
-};
 
 const DISPLAY_FIGURES: Record<string, string> = {
   'icpc-regionalist': 'ICPC',
@@ -37,68 +18,27 @@ const DISPLAY_FIGURES: Record<string, string> = {
 export function Achievements() {
   const prefersReducedMotion = useReducedMotionSafe();
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion) return undefined;
-
-    let split: SplitTextResult | null = null;
+    if (prefersReducedMotion || !sectionRef.current) return undefined;
 
     const ctx = gsap.context(() => {
-      if (headingRef.current) {
-        split = splitElementText(headingRef.current, {
-          type: 'lines,words',
-          mask: 'lines',
-        });
-
-        if (split.words.length > 0) {
-          gsap.from(split.words, {
-            yPercent: 110,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.032,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: 'top 86%',
-              once: true,
-            },
-          });
-        }
-      }
-
-      gsap.from('[data-achievement-card]', {
-        y: 26,
+      gsap.from('[data-honor-item]', {
+        y: 18,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.09,
+        duration: 0.6,
+        stagger: 0.07,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: '[data-achievements-grid]',
+          trigger: '[data-honor-grid]',
           start: 'top 84%',
-          once: true,
-        },
-      });
-
-      gsap.from('[data-cert-row]', {
-        y: 16,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '[data-certs-panel]',
-          start: 'top 86%',
           once: true,
         },
       });
     }, sectionRef);
 
-    return () => {
-      split?.revert();
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, [prefersReducedMotion]);
 
   return (
@@ -106,92 +46,79 @@ export function Achievements() {
       ref={sectionRef}
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative scroll-mt-20 py-24 md:py-32"
+      className="section-band scroll-mt-16 bg-canvas"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Section Header */}
-        <SectionHeader
-          eyebrow="04 // RECOGNITION & MILESTONES"
-          eyebrowIcon={
-            <Trophy className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          }
-          meta="VERIFIED COMPETITIVE TRACK RECORD"
-          title="COMPETITIVE MILESTONES & CREDENTIALS."
-          headingId="achievements-heading"
-          headingAriaLabel="Competitive milestones and verified credentials."
-          headingRef={headingRef}
-          headingClassName="text-3xl sm:text-5xl lg:text-6xl"
-          description="Regional and national contest finals, algorithmic benchmarks, and verified technical training across computer science fundamentals."
-        />
+      <div className="editorial-container">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="kicker">04 — Recognition &amp; Credentials</p>
+            <h2
+              id="achievements-heading"
+              className="display-section-serif mt-3 text-[clamp(2.35rem,4.5vw,3.75rem)] text-ink"
+            >
+              Competitive milestones &amp; <em className="italic text-accent">verified</em>{' '}
+              training.
+            </h2>
+          </div>
+          <p className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase">
+            Regional &amp; national stages
+          </p>
+        </div>
 
-        {/* 4 Verified Editorial Achievement Cards */}
+        {/* 2-Column Editorial Honor Roll (Hairlines only, zero cards) */}
         <div
-          data-achievements-grid
-          className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2"
+          data-honor-grid
+          className="grid grid-cols-1 border-y border-rule md:grid-cols-2"
         >
-          {ACHIEVEMENTS_DATA.map((item, index) => {
-            const Icon = ICON_MAP[item.iconName] ?? Award;
+          {ACHIEVEMENTS_DATA.map((item, idx) => {
             const figure = DISPLAY_FIGURES[item.id] ?? item.metric;
+            const isRightCol = idx % 2 === 1;
+            const isSecondRow = idx >= 2;
 
             return (
               <article
                 key={item.id}
-                data-achievement-card
-                data-shadow-inflect
-                className="elevated-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7"
+                data-honor-item
+                className={cn(
+                  'flex flex-col justify-between py-9 sm:py-11',
+                  isSecondRow && 'border-t border-rule',
+                  !isSecondRow && idx > 0 && 'border-t border-rule md:border-t-0',
+                  isRightCol ? 'md:border-l md:border-rule md:pl-10 lg:pl-14' : 'md:pr-10 lg:pr-14'
+                )}
               >
-                {/* Hover Cobalt Sheen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(53,84,232,0.12),transparent_60%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[radial-gradient(circle_at_top_right,rgba(79,110,255,0.16),transparent_60%)]"
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface text-accent-glow transition-colors group-hover:border-accent/50">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <span className="font-mono text-[11px] tracking-widest text-ink-secondary">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="font-display text-3xl font-bold tracking-tight text-ink/12 transition-colors duration-300 group-hover:text-accent/35 sm:text-4xl"
-                    >
+                <div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-display text-[clamp(2.65rem,4.6vw,3.65rem)] leading-none tabular-nums text-accent">
                       {figure}
                     </span>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-glow">
-                      {item.metric}
-                    </span>
-                    <span className="font-mono text-[11px] text-ink-secondary">
-                      {item.organization}
+                    <span className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase">
+                      0{idx + 1} · {item.metric}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                  <h3 className="mt-5 font-display text-[1.65rem] leading-[1.12] text-ink sm:text-[1.85rem]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 font-mono text-[11.5px] text-ink-muted">
+                    {item.organization}
+                  </p>
+
+                  <p className="mt-3.5 max-w-[52ch] text-sm leading-[1.68] text-ink-secondary sm:text-[15px]">
                     {item.description}
                   </p>
                 </div>
 
                 {item.url && (
-                  <div className="relative z-10 mt-5 border-t border-border-subtle pt-4">
+                  <div className="mt-5">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-sm font-mono text-xs font-medium tracking-wide text-accent-glow transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-elevated"
+                      className="editorial-link font-mono text-[11.5px] text-ink"
                     >
-                      <span>VIEW VERIFIED PROFILE</span>
+                      <span>Verify profile</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -201,51 +128,38 @@ export function Achievements() {
           })}
         </div>
 
-        {/* Compact Editorial Certifications List */}
-        <div
-          data-certs-panel
-          className="surface-panel mt-10 rounded-2xl p-6 sm:p-8"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
-            <div className="flex items-center gap-2.5">
-              <BadgeCheck className="h-5 w-5 text-accent" aria-hidden="true" />
-              <h3 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">
-                Certifications &amp; Training
-              </h3>
-            </div>
-            <span className="font-mono text-[11px] tracking-wider text-ink-secondary uppercase">
-              {CERTIFICATIONS_DATA.length} verified credentials
-            </span>
+        {/* Certifications Ledger */}
+        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h3 className="font-display text-[2rem] leading-tight text-ink">
+              Certifications &amp; Training
+            </h3>
+            <p className="mt-2 max-w-[34ch] text-sm text-ink-secondary">
+              Verified coursework across generative AI, algorithms, and document databases.
+            </p>
           </div>
 
-          <ul className="divide-y divide-border-subtle" role="list">
+          <ul className="divide-y divide-rule border-y border-rule lg:col-span-8" role="list">
             {CERTIFICATIONS_DATA.map((cert, index) => (
               <li
                 key={cert.id}
-                data-cert-row
-                className="flex flex-col justify-between gap-3 py-4 first:pt-5 last:pb-1 md:flex-row md:items-center md:gap-6"
+                className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <div className="flex items-start gap-3.5 md:max-w-xl">
-                  <span className="mt-1 font-mono text-[11px] text-ink-secondary">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs tabular-nums text-accent">
                     0{index + 1}
                   </span>
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-display text-sm font-semibold text-ink sm:text-base">
-                        {cert.title}
-                      </h4>
-                      <span className="font-mono text-[11px] text-accent-glow">
-                        · {cert.issuer}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                      {cert.description}
+                    <h4 className="font-medium text-ink">{cert.title}</h4>
+                    <p className="mt-0.5 text-sm text-ink-secondary">{cert.description}</p>
+                    <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                      {cert.issuer}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-4 pl-7 md:pl-0">
-                  <span className="rounded-full border border-border-subtle bg-elevated px-3 py-1 font-mono text-[11px] text-ink-secondary">
+                <div className="flex shrink-0 items-center gap-4 pl-8 sm:pl-0">
+                  <span className="font-mono text-[11px] text-ink-muted">
                     {cert.date}
                   </span>
                   {cert.url && (
@@ -253,10 +167,10 @@ export function Achievements() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-sm font-mono text-xs font-medium text-ink-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                      className="editorial-link font-mono text-[11px] text-ink"
                     >
                       <span>Verify</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </a>
                   )}
                 </div>

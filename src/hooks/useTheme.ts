@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type Theme = 'dark' | 'light';
+export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'theme';
+const STORAGE_KEY = 'vj-theme';
 const THEME_EVENT = 'portfolio:theme-change';
-const DEFAULT_THEME: Theme = 'dark';
+const DEFAULT_THEME: Theme = 'light';
 
 function readStoredTheme(): Theme {
   if (typeof window === 'undefined') return DEFAULT_THEME;
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') {
+    if (stored === 'dark' || stored === 'light') {
       return stored;
     }
   } catch {
-    // Ignore storage access failures in restricted browsing contexts
+    // Ignore storage access failures
   }
   return DEFAULT_THEME;
 }
@@ -29,11 +29,9 @@ function applyThemeToDocument(theme: Theme): void {
   }
   root.style.colorScheme = theme;
 
-  const metaTheme = document.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]'
-  );
+  const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.content = theme === 'dark' ? '#060608' : '#f5f4ef';
+    metaTheme.content = theme === 'dark' ? '#141210' : '#f6f3ec';
   }
 }
 
@@ -44,11 +42,6 @@ export interface UseThemeReturn {
   toggleTheme: () => void;
 }
 
-/**
- * Manages `'dark' | 'light'` theme state, defaulting to `'dark'`,
- * syncing `localStorage`, `document.documentElement.classList`,
- * and keeping multiple hook consumers synchronized across the app.
- */
 export function useTheme(): UseThemeReturn {
   const [theme, setThemeState] = useState<Theme>(readStoredTheme);
 
@@ -61,15 +54,13 @@ export function useTheme(): UseThemeReturn {
 
     const handleStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY) {
-        const next: Theme = event.newValue === 'light' ? 'light' : 'dark';
-        setThemeState(next);
+        setThemeState(event.newValue === 'dark' ? 'dark' : 'light');
       }
     };
 
     const handleThemeEvent = (event: Event) => {
       const customEvent = event as CustomEvent<Theme>;
-      const next: Theme = customEvent.detail === 'light' ? 'light' : 'dark';
-      setThemeState(next);
+      setThemeState(customEvent.detail === 'dark' ? 'dark' : 'light');
     };
 
     window.addEventListener('storage', handleStorage);
@@ -82,7 +73,7 @@ export function useTheme(): UseThemeReturn {
   }, []);
 
   const setTheme = useCallback((nextTheme: Theme) => {
-    const resolved: Theme = nextTheme === 'light' ? 'light' : 'dark';
+    const resolved: Theme = nextTheme === 'dark' ? 'dark' : 'light';
     setThemeState(resolved);
     applyThemeToDocument(resolved);
 
@@ -90,16 +81,14 @@ export function useTheme(): UseThemeReturn {
       try {
         window.localStorage.setItem(STORAGE_KEY, resolved);
       } catch {
-        // Ignore storage write errors
+        // Ignore storage errors
       }
-      window.dispatchEvent(
-        new CustomEvent<Theme>(THEME_EVENT, { detail: resolved })
-      );
+      window.dispatchEvent(new CustomEvent<Theme>(THEME_EVENT, { detail: resolved }));
     }
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+    setTheme(theme === 'light' ? 'dark' : 'light');
   }, [theme, setTheme]);
 
   return {

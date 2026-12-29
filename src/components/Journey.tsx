@@ -1,76 +1,47 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BookOpen, Check, GraduationCap } from 'lucide-react';
 import { JOURNEY_DATA, PERSONAL_INFO } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
-import { cn } from '../utils/cn.ts';
-import { splitElementText, type SplitTextResult } from '../utils/splitText.ts';
-import SectionHeader from './SectionHeader.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function Journey() {
   const prefersReducedMotion = useReducedMotionSafe();
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const progressLineRef = useRef<HTMLDivElement>(null);
+  const chronicleRef = useRef<HTMLOListElement>(null);
+  const progressRailRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion) return undefined;
-
-    let split: SplitTextResult | null = null;
+    if (prefersReducedMotion || !sectionRef.current) return undefined;
 
     const ctx = gsap.context(() => {
-      if (headingRef.current) {
-        split = splitElementText(headingRef.current, {
-          type: 'lines,words',
-          mask: 'lines',
-        });
-
-        if (split.words.length > 0) {
-          gsap.from(split.words, {
-            yPercent: 110,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.032,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: 'top 86%',
-              once: true,
-            },
-          });
-        }
-      }
-
-      if (progressLineRef.current && timelineRef.current) {
+      if (progressRailRef.current && chronicleRef.current) {
         gsap.fromTo(
-          progressLineRef.current,
+          progressRailRef.current,
           { scaleY: 0, transformOrigin: 'top center' },
           {
             scaleY: 1,
             ease: 'none',
             scrollTrigger: {
-              trigger: timelineRef.current,
-              start: 'top 75%',
+              trigger: chronicleRef.current,
+              start: 'top 76%',
               end: 'bottom 70%',
-              scrub: 0.4,
+              scrub: 0.45,
             },
           }
         );
       }
 
-      gsap.utils.toArray<HTMLElement>('[data-journey-item]').forEach((item) => {
-        gsap.from(item, {
-          y: 26,
+      gsap.utils.toArray<HTMLElement>('[data-journey-entry]').forEach((entry) => {
+        gsap.from(entry, {
+          y: 18,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.6,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: item,
+            trigger: entry,
             start: 'top 86%',
             once: true,
           },
@@ -78,10 +49,7 @@ export function Journey() {
       });
     }, sectionRef);
 
-    return () => {
-      split?.revert();
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, [prefersReducedMotion]);
 
   return (
@@ -89,110 +57,96 @@ export function Journey() {
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative scroll-mt-20 py-24 md:py-32"
+      className="section-band scroll-mt-16 border-t border-rule bg-linen"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="05 // ACADEMIC & LEARNING JOURNEY"
-          eyebrowIcon={
-            <GraduationCap className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          }
-          meta={`B.TECH CSE · ${PERSONAL_INFO.education.duration} · CGPA ${PERSONAL_INFO.education.cgpa}`}
-          title="ACADEMIC & ENGINEERING PROGRESSION."
-          headingId="journey-heading"
-          headingAriaLabel="Academic and engineering progression."
-          headingRef={headingRef}
-          headingClassName="text-3xl sm:text-5xl lg:text-6xl"
-          description="My university computer science learning timeline at GLA University, Mathura — progressing from programming fundamentals and DSA to fault-tolerant backend systems and applied AI."
-        />
+      <div className="editorial-container">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="kicker">05 — Academic Progression</p>
+            <h2
+              id="journey-heading"
+              className="display-section-serif mt-3 text-[clamp(2.35rem,4.5vw,3.75rem)] text-ink"
+            >
+              Four years from <em className="italic text-accent">fundamentals</em> to
+              systems.
+            </h2>
+          </div>
+          <p className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase tabular-nums">
+            B.Tech CSE · {PERSONAL_INFO.education.duration} · CGPA{' '}
+            {PERSONAL_INFO.education.cgpa}
+          </p>
+        </div>
 
-        {/* Vertical Timeline with GSAP Scroll-Scrubbed Progress Rail */}
-        <div ref={timelineRef} className="relative mt-14">
-          {/* Base Subtle Track */}
+        {/* Hairline Scroll-Scrubbed Chronicle */}
+        <div className="relative pl-6 sm:pl-10">
           <div
             aria-hidden="true"
-            className="absolute top-4 bottom-4 left-[15px] w-px bg-border-subtle sm:left-[19px]"
+            className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-rule"
           />
-
-          {/* Scrubbed Cobalt Progress Line */}
           <div
-            ref={progressLineRef}
+            ref={progressRailRef}
             aria-hidden="true"
-            className="absolute top-4 bottom-4 left-[15px] w-px origin-top bg-gradient-to-b from-accent via-accent-glow to-accent/40 sm:left-[19px]"
+            className="pointer-events-none absolute top-0 bottom-0 left-0 w-[1.5px] origin-top bg-accent"
           />
 
-          <ol aria-label="Academic and engineering timeline milestones" className="space-y-6 sm:space-y-8">
+          <ol
+            ref={chronicleRef}
+            aria-label="Academic and engineering timeline"
+            className="divide-y divide-rule border-y border-rule"
+          >
             {JOURNEY_DATA.map((milestone, index) => {
               const isCurrent = index === JOURNEY_DATA.length - 1;
 
               return (
                 <li
                   key={milestone.id}
-                  data-journey-item
-                  className="relative pl-10 sm:pl-14"
+                  data-journey-entry
+                  className="grid grid-cols-1 gap-5 py-9 lg:grid-cols-12 lg:gap-10 lg:py-11"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute top-7 left-[7px] flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 bg-canvas sm:left-[11px]',
-                      isCurrent ? 'border-accent' : 'border-border-hover'
+                  {/* Period Column */}
+                  <div className="lg:col-span-3">
+                    <span className="block font-display text-[2.2rem] leading-none tabular-nums text-ink sm:text-[2.6rem]">
+                      {milestone.period}
+                    </span>
+                    <span className="mt-2 block font-mono text-[11px] text-ink-muted">
+                      {isCurrent ? 'Current phase' : milestone.institution}
+                    </span>
+                  </div>
+
+                  {/* Narrative Column */}
+                  <div className="lg:col-span-9">
+                    {!isCurrent && (
+                      <p className="sr-only">{milestone.institution}</p>
                     )}
-                  >
-                    <span
-                      className={cn(
-                        'h-2 w-2 rounded-full',
-                        isCurrent ? 'bg-accent' : 'bg-ink-secondary'
-                      )}
-                    />
-                  </span>
-
-                  <article
-                    data-shadow-inflect
-                    className="elevated-card rounded-2xl p-6 sm:p-7"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="rounded-md border border-accent/35 bg-accent/12 px-2.5 py-1 font-mono text-xs font-semibold text-accent-glow">
-                          {milestone.period}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary">
-                          <BookOpen className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
-                          <span>{milestone.institution}</span>
-                        </span>
-                      </div>
-
-                      {isCurrent && (
-                        <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary">
-                          Current Academic Phase
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-3.5 font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                    <h3 className="font-display text-[1.75rem] leading-[1.12] text-ink sm:text-[2rem]">
                       {milestone.title}
                     </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                    {isCurrent && (
+                      <p className="mt-1 font-mono text-[11px] text-accent">
+                        {milestone.institution}
+                      </p>
+                    )}
+                    <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.68] text-ink-secondary">
                       {milestone.summary}
                     </p>
 
                     {milestone.highlights.length > 0 && (
-                      <ul className="mt-4 space-y-2 border-t border-border-subtle pt-4">
+                      <ul className="mt-4 max-w-[62ch] space-y-2 text-sm leading-relaxed text-ink-secondary">
                         {milestone.highlights.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
-                          >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-accent-glow"
+                          <li key={point} className="flex items-baseline gap-3">
+                            <span
                               aria-hidden="true"
-                            />
+                              className="font-mono text-xs text-accent"
+                            >
+                              —
+                            </span>
                             <span>{point}</span>
                           </li>
                         ))}
                       </ul>
                     )}
-                  </article>
+                  </div>
                 </li>
               );
             })}

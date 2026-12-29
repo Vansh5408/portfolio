@@ -1,374 +1,287 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Code2, Download, Mail } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, ArrowUpRight } from 'lucide-react';
+import vanshPortrait from '../assets/vansh-jindal.jpg';
 import { useSmoothScroll } from '../context/SmoothScrollContext.tsx';
 import { PERSONAL_INFO } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
-import { cn } from '../utils/cn.ts';
 import { splitElementText } from '../utils/splitText.ts';
-import { HeroSceneFallback } from './HeroSceneFallback.tsx';
-import Magnetic from './Magnetic.tsx';
-import { GitHubIcon, LinkedInIcon } from './ProjectPreview.tsx';
 
-gsap.registerPlugin(ScrollTrigger);
+const HERO_LEDGER = [
+  { figure: '500+', label: 'LeetCode problems solved' },
+  { figure: '1620', label: 'Competitive contest rating' },
+  { figure: '362', label: 'API route handlers in EduMentor' },
+  { figure: '7.62', label: 'B.Tech CSE CGPA (scale of 10)' },
+];
 
-const HeroScene3D = lazy(() => import('./HeroScene3D.tsx'));
-
-export interface HeroProps {
-  introReady?: boolean;
-}
-
-const ROLE_ROTATION_MS = 2800;
-
-/**
- * Full-viewport Awwwards editorial Hero pairing coordinated GSAP SplitText typography
- * with a lazy-loaded interactive React Three Fiber 3D sculptural backdrop.
- */
-export function Hero({ introReady = true }: HeroProps) {
+export function Hero() {
   const prefersReducedMotion = useReducedMotionSafe();
   const { scrollTo } = useSmoothScroll();
 
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const headlineRef = useRef<HTMLParagraphElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
-  const actionsRef = useRef<HTMLDivElement>(null);
-  const socialsRef = useRef<HTMLDivElement>(null);
-  const scrollHintRef = useRef<HTMLButtonElement>(null);
-  const hasAnimatedRef = useRef<boolean>(false);
-
-  const [roleIndex, setRoleIndex] = useState<number>(0);
+  const leadRef = useRef<HTMLParagraphElement>(null);
+  const portraitFrameRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion || PERSONAL_INFO.cyclingRoles.length <= 1) {
-      return undefined;
-    }
-
-    const intervalId = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % PERSONAL_INFO.cyclingRoles.length);
-    }, ROLE_ROTATION_MS);
-
-    return () => window.clearInterval(intervalId);
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
-    if (!introReady) return undefined;
-
-    if (prefersReducedMotion) {
-      hasAnimatedRef.current = true;
-      return undefined;
-    }
-
-    const sectionEl = sectionRef.current;
-    const nameEl = nameRef.current;
-    const headlineEl = headlineRef.current;
-    if (!sectionEl || !nameEl || !headlineEl) return undefined;
+    if (prefersReducedMotion || !sectionRef.current) return undefined;
 
     let nameSplit: ReturnType<typeof splitElementText> | null = null;
-    let headlineSplit: ReturnType<typeof splitElementText> | null = null;
 
     const ctx = gsap.context(() => {
-      if (!hasAnimatedRef.current) {
-        hasAnimatedRef.current = true;
-
-        nameSplit = splitElementText(nameEl, {
-          type: 'chars',
-          mask: 'chars',
-        });
-
-        headlineSplit = splitElementText(headlineEl, {
+      if (nameRef.current) {
+        nameSplit = splitElementText(nameRef.current, {
           type: 'lines,words',
           mask: 'lines',
         });
 
-        const tl = gsap.timeline({
-          defaults: { ease: 'power4.out' },
-        });
-
-        if (nameSplit.chars.length > 0) {
-          tl.from(nameSplit.chars, {
-            yPercent: 115,
+        if (nameSplit.words.length > 0) {
+          gsap.from(nameSplit.words, {
+            yPercent: 108,
             opacity: 0,
-            duration: 0.72,
-            stagger: 0.025,
+            duration: 0.78,
+            stagger: 0.06,
+            ease: 'power4.out',
+            clearProps: 'transform,opacity',
           });
-        } else {
-          tl.from(nameEl, { y: 24, opacity: 0, duration: 0.65 });
         }
+      }
 
-        if (headlineSplit.lines.length > 0) {
-          tl.from(
-            headlineSplit.lines,
-            {
-              yPercent: 110,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.09,
-            },
-            '-=0.42'
-          );
-        } else {
-          tl.from(headlineEl, { y: 20, opacity: 0, duration: 0.6 }, '-=0.4');
-        }
+      if (leadRef.current) {
+        gsap.from(leadRef.current, {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          delay: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
 
-        tl.from(
-          [subRef.current, actionsRef.current, socialsRef.current, scrollHintRef.current],
+      gsap.from('[data-hero-stagger]', {
+        y: 14,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        delay: 0.24,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      if (portraitFrameRef.current) {
+        gsap.fromTo(
+          portraitFrameRef.current,
+          { clipPath: 'inset(6% 0% 100% 0%)', opacity: 0 },
           {
-            y: 18,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.08,
-          },
-          '-=0.4'
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 0.85,
+            delay: 0.12,
+            ease: 'power3.out',
+            clearProps: 'clipPath,opacity',
+          }
         );
-      }
-
-      if (stageRef.current) {
-        gsap.to(stageRef.current, {
-          yPercent: 14,
-          scale: 0.96,
-          opacity: 0.45,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionEl,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-
-      if (contentRef.current) {
-        gsap.to(contentRef.current, {
-          yPercent: -6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionEl,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
       }
     }, sectionRef);
 
     return () => {
       ctx.revert();
       nameSplit?.revert();
-      headlineSplit?.revert();
     };
-  }, [introReady, prefersReducedMotion]);
-
-  const currentRole = PERSONAL_INFO.cyclingRoles[roleIndex] ?? 'Software Engineer';
-
-  const socialLinks = [
-    {
-      label: 'GitHub',
-      href: PERSONAL_INFO.socials.github,
-      icon: GitHubIcon,
-      external: true,
-    },
-    {
-      label: 'LinkedIn',
-      href: PERSONAL_INFO.socials.linkedin,
-      icon: LinkedInIcon,
-      external: true,
-    },
-    {
-      label: 'LeetCode',
-      href: PERSONAL_INFO.socials.leetcode,
-      icon: Code2,
-      external: true,
-    },
-    {
-      label: 'Email',
-      href: PERSONAL_INFO.socials.email,
-      icon: Mail,
-      external: false,
-    },
-  ];
+  }, [prefersReducedMotion]);
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      aria-label="Hero introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-border-subtle pt-10 pb-24 sm:pt-12"
+      aria-label="Introduction"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between bg-canvas pt-6 pb-0 sm:pt-8"
     >
-      {/* Subtle Cobalt Atmospheric Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/[0.06] blur-[140px] dark:bg-accent/[0.08]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-[-12%] h-[420px] w-[420px] rounded-full bg-accent-glow/[0.05] blur-[130px] dark:bg-accent-glow/[0.06]"
-      />
+      <div className="editorial-container flex flex-1 flex-col justify-between">
+        {/* Top Broadsheet Colophon Strip */}
+        <div
+          data-hero-stagger
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-b border-rule pb-3.5 font-mono text-[11px] tracking-[0.11em] text-ink-muted uppercase"
+        >
+          <span>{PERSONAL_INFO.location}</span>
+          <span className="hidden sm:inline">
+            {PERSONAL_INFO.education.university} · {PERSONAL_INFO.education.duration}
+          </span>
+          <span>Open to SDE &amp; Full-Stack roles</span>
+        </div>
 
-      {/* Interactive 3D Sculptural Stage (Desktop right stage / mobile subtle backdrop) */}
-      <div
-        ref={stageRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full opacity-20 lg:pointer-events-auto lg:w-[54%] lg:opacity-95"
-      >
-        <Suspense fallback={<HeroSceneFallback />}>
-          <HeroScene3D />
-        </Suspense>
-      </div>
-
-      {/* Editorial Foreground */}
-      <div
-        ref={contentRef}
-        className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6"
-      >
-        <div className="max-w-3xl">
-          {/* Eyebrow Status Strip */}
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface/85 px-3.5 py-1 font-mono text-[11px] tracking-[0.18em] text-ink-secondary uppercase backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              <span>{PERSONAL_INFO.education.university}</span>
-            </span>
-
-            <span className="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">
-              Portfolio · 2026
-            </span>
-          </div>
-
-          {/* Primary H1: Oversized Name */}
-          <h1
-            ref={nameRef}
-            aria-label={PERSONAL_INFO.name}
-            className="display-hero shadow-inflect-text text-[clamp(3.15rem,8.4vw,6.85rem)] text-ink uppercase"
-          >
-            VANSH JINDAL
-          </h1>
-
-          {/* Creative Editorial Headline */}
-          <p
-            ref={headlineRef}
-            className="mt-5 max-w-2xl font-display text-xl leading-[1.15] font-semibold tracking-tight text-ink sm:text-3xl lg:text-[2.15rem]"
-          >
-            I BUILD DIGITAL EXPERIENCES{' '}
-            <span className="accent-gradient-text">
-              &amp; ENGINEER REAL-WORLD SOLUTIONS.
-            </span>
-          </p>
-
-          {/* Supporting Descriptor + Cycling Role */}
-          <div ref={subRef} className="mt-6 space-y-3">
-            <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {PERSONAL_INFO.subheadline}
+        {/* Asymmetric Masthead + Portrait Spread */}
+        <div className="grid flex-1 items-center gap-10 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-14">
+          {/* Left Column: Monumental Display Typography */}
+          <div className="flex flex-col justify-center lg:col-span-7 xl:col-span-8">
+            <p data-hero-stagger className="kicker mb-4 text-accent">
+              Software Engineer · Full-Stack Systems
             </p>
 
-            <div className="flex items-center gap-2.5 font-mono text-xs text-ink-secondary sm:text-sm">
-              <span className="text-ink-dim uppercase tracking-widest">Role //</span>
-              <span className="sr-only">{PERSONAL_INFO.cyclingRoles.join(', ')}</span>
-              <div aria-hidden="true" className="relative h-6 overflow-hidden">
-                {prefersReducedMotion ? (
-                  <span className="inline-block font-medium text-accent-glow">
-                    {currentRole}
-                  </span>
-                ) : (
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={currentRole}
-                      initial={{ y: 16, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -16, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="inline-block font-medium text-accent-glow"
-                    >
-                      {currentRole}
-                    </motion.span>
-                  </AnimatePresence>
-                )}
-              </div>
-            </div>
-          </div>
+            <h1
+              ref={nameRef}
+              className="display-serif pb-1 text-[clamp(3.85rem,9.8vw,8.75rem)] leading-[0.98] tracking-[-0.03em] text-ink"
+            >
+              Vansh Jindal
+            </h1>
 
-          {/* Magnetic CTA Actions */}
-          <div ref={actionsRef} className="mt-9 flex flex-wrap items-center gap-4">
-            <Magnetic strength={0.26}>
+            <p
+              ref={leadRef}
+              className="mt-6 max-w-[26ch] font-display text-[clamp(1.75rem,3.35vw,2.85rem)] leading-[1.09] tracking-[-0.018em] text-ink"
+            >
+              Engineering <em className="italic text-accent">fault-tolerant</em> backends,
+              scalable APIs, and calm web interfaces.
+            </p>
+
+            <p
+              data-hero-stagger
+              className="mt-5 max-w-[54ch] text-[15px] leading-[1.68] text-ink-secondary sm:text-base"
+            >
+              Computer Science undergraduate at GLA University, Mathura. I build modular
+              REST systems, asynchronous Redis queues, and TypeScript applications—grounded
+              in algorithmic rigor as an ICPC Regional Finalist.
+            </p>
+
+            {/* Primary Actions */}
+            <div
+              data-hero-stagger
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
+            >
               <button
                 type="button"
-                data-cursor="pointer"
-                onClick={() => scrollTo('#projects', { offset: -64 })}
-                className={cn(
-                  'group inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#f8f9ff] transition-all',
-                  'hover:bg-accent-glow hover:shadow-[0_10px_28px_rgba(53,84,232,0.28)] dark:hover:shadow-[0_0_28px_rgba(79,110,255,0.4)]'
-                )}
+                onClick={() => scrollTo('#projects', { offset: -68 })}
+                className="group inline-flex items-center gap-2.5 rounded-[2px] bg-ink px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent hover:text-[#fbf9f4]"
               >
-                <span>Explore My Work</span>
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                <span>View selected work</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </button>
-            </Magnetic>
 
-            <Magnetic strength={0.24}>
               <a
                 href={PERSONAL_INFO.resumeUrl}
                 download={PERSONAL_INFO.resumeFilename}
-                data-cursor="pointer"
-                className={cn(
-                  'inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-elevated/90 px-6 py-3.5 text-sm font-medium text-ink backdrop-blur-sm transition-colors',
-                  'hover:border-border-hover hover:bg-surface'
-                )}
+                className="editorial-link text-sm font-medium text-ink"
               >
-                <Download className="h-4 w-4 text-accent-glow" aria-hidden="true" />
-                <span>Download Resume</span>
+                <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Download résumé (PDF)</span>
               </a>
-            </Magnetic>
-          </div>
+            </div>
 
-          {/* Minimal Social Row */}
-          <div ref={socialsRef} className="mt-9 flex flex-wrap items-center gap-2.5">
-            {socialLinks.map((item) => {
-              const Icon = item.icon;
-              return (
+            {/* Quiet Typographic Links */}
+            <ul
+              data-hero-stagger
+              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 font-mono text-[11.5px] text-ink-secondary"
+            >
+              <li>
                 <a
-                  key={item.label}
-                  href={item.href}
-                  aria-label={item.label}
-                  title={item.label}
-                  target={item.external ? '_blank' : undefined}
-                  rel={item.external ? 'noopener noreferrer' : undefined}
-                  className={cn(
-                    'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-surface/80 text-ink-secondary backdrop-blur-sm transition-all',
-                    'hover:border-border-hover hover:bg-elevated hover:text-ink'
-                  )}
+                  href={PERSONAL_INFO.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-accent"
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
-              );
-            })}
+              </li>
+              <li aria-hidden="true" className="text-rule-strong">
+                /
+              </li>
+              <li>
+                <a
+                  href={PERSONAL_INFO.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </li>
+              <li aria-hidden="true" className="text-rule-strong">
+                /
+              </li>
+              <li>
+                <a
+                  href={PERSONAL_INFO.socials.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-accent"
+                >
+                  <span>LeetCode</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </li>
+              <li aria-hidden="true" className="hidden text-rule-strong sm:inline">
+                /
+              </li>
+              <li className="w-full sm:w-auto">
+                <a
+                  href={PERSONAL_INFO.socials.email}
+                  className="transition-colors hover:text-accent"
+                >
+                  {PERSONAL_INFO.email}
+                </a>
+              </li>
+            </ul>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom Scroll Indicator */}
-      <button
-        ref={scrollHintRef}
-        type="button"
-        onClick={() => scrollTo('#about', { offset: -72 })}
-        aria-label="Scroll to About section"
-        className="group absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-ink-dim transition-colors hover:text-ink-secondary"
-      >
-        <span className="font-mono text-[10px] tracking-[0.26em] uppercase">
-          SCROLL TO EXPLORE
-        </span>
-        <span className="flex h-6 w-4 items-start justify-center rounded-full border border-border-subtle p-1">
-          <ArrowDown
-            className="h-2.5 w-2.5 text-accent-glow motion-safe:animate-bounce"
-            aria-hidden="true"
-          />
-        </span>
-      </button>
+          {/* Right Column: Editorial Portrait Plate */}
+          <figure
+            ref={portraitFrameRef}
+            className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[380px] xl:col-span-4"
+          >
+            <div className="border border-rule bg-plate p-2.5 sm:p-3">
+              <div className="portrait-parallax relative aspect-[4/5] w-full overflow-hidden bg-linen">
+                <img
+                  src={vanshPortrait}
+                  alt="Vansh Jindal standing beside carved sandstone columns in Mathura"
+                  width={1600}
+                  height={1600}
+                  sizes="(max-width: 1024px) 340px, 380px"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-[50%_18%] contrast-[1.03] saturate-[0.86] sepia-[0.06]"
+                />
+              </div>
+              <figcaption className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.06em] text-ink-muted uppercase">
+                <span>Fig. 01 — Portrait</span>
+                <span>Mathura, IN</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        {/* Bottom Hairline Specification Ledger */}
+        <dl
+          data-hero-stagger
+          className="grid grid-cols-2 border-t border-rule md:grid-cols-4"
+        >
+          {HERO_LEDGER.map((item, idx) => (
+            <div
+              key={item.label}
+              className={[
+                'py-5 sm:py-6',
+                idx % 2 === 1 ? 'border-l border-rule pl-5 md:px-7' : 'pr-4 md:pr-7',
+                idx >= 2 ? 'border-t border-rule md:border-t-0 md:border-l md:border-rule md:pl-7' : '',
+                idx === 3 ? 'md:pr-0' : '',
+              ].join(' ')}
+            >
+              <dt className="sr-only">{item.label}</dt>
+              <dd>
+                <span className="block font-display text-[2.15rem] leading-none tabular-nums text-ink sm:text-[2.6rem]">
+                  {item.figure}
+                </span>
+                <span className="mt-1.5 block font-mono text-[10.5px] tracking-[0.05em] text-ink-muted uppercase">
+                  {item.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

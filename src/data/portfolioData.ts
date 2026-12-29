@@ -136,15 +136,14 @@ export interface JourneyItem {
 export const PERSONAL_INFO: PersonalInfo = {
   name: 'Vansh Jindal',
   initials: 'VJ.',
-  title: 'Computer Science Engineer | Full Stack Developer | Problem Solver',
-  headline: 'I BUILD DIGITAL EXPERIENCES & ENGINEER REAL-WORLD SOLUTIONS.',
-  subheadline: 'Computer Science Engineer | Full Stack Developer | Problem Solver',
-  bio: 'B.Tech Computer Science Engineering undergraduate at GLA University, Mathura (2023–2027), building resilient backend architectures, high-craft web interfaces, and applied AI systems.',
+  title: 'Software Engineer & Full-Stack Developer',
+  headline: 'Engineering fault-tolerant backends, scalable APIs, and calm web interfaces.',
+  subheadline: 'Computer Science undergraduate at GLA University, Mathura · Class of 2027',
+  bio: 'B.Tech Computer Science Engineering undergraduate at GLA University, Mathura (2023–2027), building resilient backend architectures, full-stack web applications, and applied AI tools.',
   cyclingRoles: [
     'Software Engineer',
-    'Full Stack Developer',
+    'Full-Stack Developer',
     'Problem Solver',
-    'Creative Technologist',
   ],
   education: {
     degree: 'B.Tech in Computer Science and Engineering',
@@ -166,21 +165,21 @@ export const PERSONAL_INFO: PersonalInfo = {
 };
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Work' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Stack' },
+  { id: 'achievements', label: 'Recognition' },
+  { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export const ABOUT_DATA: AboutData = {
-  heading: 'Beyond the Code.',
+  heading: 'Engineering with restraint and clarity.',
   summary:
     'I am a B.Tech Computer Science and Engineering undergraduate (2023–2027) at GLA University, Mathura (CGPA 7.62/10), targeting Software Engineering and Full-Stack roles. Grounded in Data Structures & Algorithms, OOP, and DBMS, I design scalable REST APIs, role-based access systems, fault-tolerant backend patterns, and precision React applications.',
   paragraphs: [
     'Across my academic engineering journey, I have evolved from algorithmic problem solving into shipping complete systems end-to-end—implementing persistent Circuit Breaker state machines, multi-role EdTech architecture powered by Redis and BullMQ, algorithmic ATS scoring pipelines, and FAISS-backed vector retrieval services.',
-    'Whether optimizing Mongoose compound indexes in Express, orchestrating asynchronous job queues, or sculpting responsive Three.js and GSAP-driven web interfaces, I prioritize architectural clarity, resilience under load, and authentic craftsmanship.',
+    'Whether optimizing Mongoose compound indexes in Express, orchestrating asynchronous job queues, or crafting responsive React interfaces, I prioritize architectural clarity, predictable failure modes, and clean code over spectacle.',
   ],
   cards: [
     {
@@ -356,7 +355,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: 'RBAC Roles', value: '4 roles' },
       { label: 'AI Model', value: 'Llama 3 70B' },
     ],
-    accentHex: '#4f6eff',
+    accentHex: '#9b351e',
   },
   {
     id: 'library-management',
@@ -405,7 +404,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: 'RBAC Roles', value: '3 tiers' },
       { label: 'Catalog APIs', value: '2 sources' },
     ],
-    accentHex: '#38bdf8',
+    accentHex: '#1f4e5f',
   },
   {
     id: 'circuit-breaker',
@@ -452,7 +451,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: 'Cooldown / Probes', value: '30s / 3' },
       { label: 'Test Suite', value: '15/15 passing' },
     ],
-    accentHex: '#10b981',
+    accentHex: '#1c4d3e',
   },
   {
     id: 'ai-careerforge',
@@ -502,7 +501,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: 'ATS Weights', value: '5 factors' },
       { label: 'Interview Rubric', value: '5 metrics' },
     ],
-    accentHex: '#6366f1',
+    accentHex: '#5c4328',
   },
 ];
 
