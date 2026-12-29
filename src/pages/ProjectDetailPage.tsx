@@ -78,6 +78,7 @@ export function ProjectDetailPage() {
         duration: 0.65,
         stagger: 0.07,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }, pageRef);
 
@@ -86,9 +87,12 @@ export function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <main id="main-content" className="min-h-screen pt-28 pb-24">
+      <main
+        id="main-content"
+        className="min-h-[calc(100svh-4rem)] overflow-x-clip pt-12 pb-20 sm:pt-16 sm:pb-24"
+      >
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="elevated-card rounded-3xl p-8 text-center sm:p-12">
+          <div className="elevated-card rounded-3xl p-6 text-center sm:p-10 md:p-12">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-surface text-accent-glow">
               <Terminal className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -146,13 +150,13 @@ export function ProjectDetailPage() {
     <main
       id="main-content"
       ref={pageRef}
-      className="min-h-screen pt-24 pb-20 md:pt-28 md:pb-28"
+      className="min-h-screen overflow-x-clip pt-8 pb-16 sm:pt-12 sm:pb-20 md:pt-14 md:pb-24 lg:pt-16 lg:pb-28"
     >
       <article className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Back link */}
         <div
           data-detail-reveal
-          className="mb-8 flex flex-wrap items-center justify-between gap-4"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8"
         >
           <Link
             to="/#projects"
@@ -186,7 +190,7 @@ export function ProjectDetailPage() {
             )}
           </div>
 
-          <h1 className="display-section text-3xl text-ink sm:text-4xl lg:text-5xl">
+          <h1 className="display-section text-[1.9rem] leading-[1.08] text-ink sm:text-4xl lg:text-5xl">
             {project.title}
           </h1>
 
@@ -194,13 +198,13 @@ export function ProjectDetailPage() {
             {project.tagline}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
             <Magnetic strength={0.2}>
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#f8f9ff] transition-colors hover:bg-accent-glow"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#f8f9ff] transition-colors hover:bg-accent-glow sm:w-auto"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>View GitHub Repository</span>
@@ -213,7 +217,7 @@ export function ProjectDetailPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-border-hover hover:bg-elevated"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-border-hover hover:bg-elevated sm:w-auto"
               >
                 <ExternalLink className="h-4 w-4 text-accent-glow" aria-hidden="true" />
                 <span>Open Live Demo</span>
@@ -223,12 +227,12 @@ export function ProjectDetailPage() {
         </header>
 
         {/* Preview Stage */}
-        <div data-detail-reveal className="mt-10">
+        <div data-detail-reveal className="mt-8 sm:mt-10">
           <ProjectPreview
             previewType={project.previewType}
             title={project.shortTitle}
             variant="detail"
-            className="min-h-[260px]"
+            className="min-h-[220px] sm:min-h-[260px]"
           />
         </div>
 
@@ -236,10 +240,10 @@ export function ProjectDetailPage() {
         {project.metrics.length > 0 && (
           <div
             data-detail-reveal
-            className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3"
+            className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4"
           >
             {project.metrics.map((metric) => (
-              <div key={metric.label} className="elevated-card rounded-2xl px-5 py-4">
+              <div key={metric.label} className="elevated-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4">
                 <p className="font-mono text-xs text-ink-dim">{metric.label}</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-ink">
                   {metric.value}
@@ -252,9 +256,9 @@ export function ProjectDetailPage() {
         {/* Problem Statement & Solution */}
         <div
           data-detail-reveal
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 md:grid-cols-2"
         >
-          <section className="elevated-card rounded-2xl p-6">
+          <section className="elevated-card rounded-2xl p-5 sm:p-6">
             <h2 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
               <Target className="h-4 w-4 text-accent-glow" aria-hidden="true" />
               <span>Problem Statement</span>
@@ -264,7 +268,7 @@ export function ProjectDetailPage() {
             </p>
           </section>
 
-          <section className="elevated-card rounded-2xl p-6">
+          <section className="elevated-card rounded-2xl p-5 sm:p-6">
             <h2 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
               <Lightbulb className="h-4 w-4 text-accent-glow" aria-hidden="true" />
               <span>Solution</span>
@@ -276,9 +280,9 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Content Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-8">
-            <section data-detail-reveal className="elevated-card rounded-2xl p-6 sm:p-8">
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-12">
+          <div className="space-y-6 sm:space-y-8 lg:col-span-8">
+            <section data-detail-reveal className="elevated-card rounded-2xl p-5 sm:p-6 lg:p-8">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
                 <Terminal className="h-4.5 w-4.5 text-accent-glow" aria-hidden="true" />
                 <span>Overview</span>
@@ -288,16 +292,16 @@ export function ProjectDetailPage() {
               </p>
             </section>
 
-            <section data-detail-reveal className="elevated-card rounded-2xl p-6 sm:p-8">
+            <section data-detail-reveal className="elevated-card rounded-2xl p-5 sm:p-6 lg:p-8">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
                 <Layers className="h-4.5 w-4.5 text-accent-glow" aria-hidden="true" />
                 <span>Technical Architecture</span>
               </h2>
-              <ol className="mt-5 space-y-4">
+              <ol className="mt-5 space-y-3 sm:space-y-4">
                 {project.technicalArchitecture.map((note, idx) => (
                   <li
                     key={note}
-                    className="flex items-start gap-4 rounded-xl border border-border-subtle bg-surface/80 p-4"
+                    className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-surface/80 p-3.5 sm:gap-4 sm:p-4"
                   >
                     <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-elevated font-mono text-xs font-semibold text-accent-glow">
                       0{idx + 1}
@@ -308,7 +312,7 @@ export function ProjectDetailPage() {
               </ol>
             </section>
 
-            <section data-detail-reveal className="elevated-card rounded-2xl p-6 sm:p-8">
+            <section data-detail-reveal className="elevated-card rounded-2xl p-5 sm:p-6 lg:p-8">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
                 <CheckCircle2 className="h-4.5 w-4.5 text-accent-glow" aria-hidden="true" />
                 <span>Key Features &amp; Highlights</span>
@@ -317,7 +321,7 @@ export function ProjectDetailPage() {
                 {project.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface/80 p-4 text-sm leading-relaxed text-ink-secondary"
+                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface/80 p-3.5 text-sm leading-relaxed text-ink-secondary sm:p-4"
                   >
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-accent-glow"
@@ -331,8 +335,8 @@ export function ProjectDetailPage() {
           </div>
 
           {/* Right Sidebar */}
-          <aside className="space-y-6 lg:col-span-4">
-            <div data-detail-reveal className="elevated-card rounded-2xl p-6">
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <div data-detail-reveal className="elevated-card rounded-2xl p-5 sm:p-6">
               <h2 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
                 <Code2 className="h-4 w-4 text-accent-glow" aria-hidden="true" />
                 <span>Technology Stack</span>
@@ -350,7 +354,7 @@ export function ProjectDetailPage() {
               </div>
             </div>
 
-            <div data-detail-reveal className="elevated-card rounded-2xl p-6">
+            <div data-detail-reveal className="elevated-card rounded-2xl p-5 sm:p-6">
               <h2 className="font-mono text-xs font-semibold tracking-wider text-ink-dim uppercase">
                 Source &amp; Verification
               </h2>
@@ -376,7 +380,7 @@ export function ProjectDetailPage() {
         {prevProject && nextProject && (
           <nav
             aria-label="Adjacent project case studies"
-            className="mt-14 grid grid-cols-1 gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
+            className="mt-10 grid grid-cols-1 gap-4 border-t border-border-subtle pt-6 sm:mt-14 sm:grid-cols-2 sm:pt-8"
           >
             <Link
               to={`/projects/${prevProject.slug}`}

@@ -17,7 +17,12 @@ export interface HomePageProps {
 }
 
 function SectionDivider() {
-  return <div aria-hidden="true" className="hairline-divider" />;
+  return (
+    <div
+      aria-hidden="true"
+      className="hairline-divider mx-auto max-w-7xl px-4 sm:px-6"
+    />
+  );
 }
 
 export function HomePage({ introReady = true }: HomePageProps) {
@@ -48,7 +53,7 @@ export function HomePage({ introReady = true }: HomePageProps) {
   }, [introReady, lenis]);
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="relative overflow-x-clip">
       <Hero introReady={introReady} />
       <SectionDivider />
       <About />
