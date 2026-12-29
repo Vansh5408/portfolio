@@ -104,7 +104,10 @@ export function Skills() {
   const cardsGridRef = useRef<HTMLDivElement>(null);
 
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const [pinnedCategory, setPinnedCategory] = useState<string | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+
+  const activeLayerCategory = pinnedCategory ?? hoveredCategory;
 
   const skillToCategory = useMemo(() => {
     const map = new Map<string, string>();
@@ -128,21 +131,21 @@ export function Skills() {
       return set;
     }
 
-    if (hoveredCategory) {
-      set.add(hoveredCategory);
-      for (const neighbor of CATEGORY_NEIGHBORS[hoveredCategory] ?? []) {
+    if (activeLayerCategory) {
+      set.add(activeLayerCategory);
+      for (const neighbor of CATEGORY_NEIGHBORS[activeLayerCategory] ?? []) {
         set.add(neighbor);
       }
     }
     return set;
-  }, [hoveredCategory, selectedSkill, skillToCategory]);
+  }, [activeLayerCategory, selectedSkill, skillToCategory]);
 
   const highlightedSkills = useMemo(() => {
     if (!selectedSkill) return new Set<string>();
     return new Set<string>([selectedSkill, ...(SKILL_CONNECTIONS[selectedSkill] ?? [])]);
   }, [selectedSkill]);
 
-  const hasActiveFilter = Boolean(selectedSkill || hoveredCategory);
+  const hasActiveFilter = Boolean(selectedSkill || activeLayerCategory);
 
   useEffect(() => {
     if (prefersReducedMotion || !sectionRef.current || !cardsGridRef.current) {
@@ -180,8 +183,8 @@ export function Skills() {
     if (selectedSkill) {
       return activeCategoryIds.has(edge.from) && activeCategoryIds.has(edge.to);
     }
-    if (hoveredCategory) {
-      return edge.from === hoveredCategory || edge.to === hoveredCategory;
+    if (activeLayerCategory) {
+      return edge.from === activeLayerCategory || edge.to === activeLayerCategory;
     }
     return false;
   };
@@ -216,14 +219,17 @@ export function Skills() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {selectedSkill ? (
+            {selectedSkill || pinnedCategory ? (
               <button
                 type="button"
-                onClick={() => setSelectedSkill(null)}
+                onClick={() => {
+                  setSelectedSkill(null);
+                  setPinnedCategory(null);
+                }}
                 className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1.5 font-mono text-xs text-accent-glow transition-colors hover:bg-accent/25"
               >
                 <span>
-                  Tracing: <strong className="text-ink">{selectedSkill}</strong>
+                  Tracing: <strong className="text-ink">{selectedSkill ?? pinnedCategory}</strong>
                 </span>
                 <span className="text-ink-dim">· Reset</span>
               </button>
@@ -251,18 +257,22 @@ export function Skills() {
             >
               {selectedSkill
                 ? `${highlightedSkills.size - 1} cross-layer links active`
-                : hoveredCategory
-                  ? `Layer focused: ${hoveredCategory}`
-                  : 'Hover nodes or click tags below'}
+                : pinnedCategory
+                  ? `Layer pinned: ${pinnedCategory}`
+                  : hoveredCategory
+                    ? `Layer focused: ${hoveredCategory}`
+                    : 'Hover nodes or click tags below'}
             </span>
           </div>
 
           <p className="sr-only" role="status" aria-live="polite">
             {selectedSkill
               ? `Tracing ${selectedSkill}: ${highlightedSkills.size - 1} connected technologies across ${activeCategoryIds.size} architectural layers.`
-              : hoveredCategory
-                ? `Inspecting ${hoveredCategory} layer and its connected dependencies.`
-                : ''}
+              : pinnedCategory
+                ? `Pinned ${pinnedCategory} layer and its connected dependencies.`
+                : hoveredCategory
+                  ? `Inspecting ${hoveredCategory} layer and its connected dependencies.`
+                  : ''}
           </p>
 
           <div className="relative h-[320px] w-full">
@@ -291,8 +301,9 @@ export function Skills() {
               })}
 
               {CONSTELLATION_NODES.map((node) => {
+                const isPinned = pinnedCategory === node.id;
                 const isFocused =
-                  (hoveredCategory && hoveredCategory === node.id) ||
+                  (activeLayerCategory !== null && activeLayerCategory === node.id) ||
                   activeCategoryIds.has(node.id);
                 const dimmed = hasActiveFilter && !isFocused;
 
@@ -304,22 +315,25 @@ export function Skills() {
                     onMouseLeave={() => setHoveredCategory(null)}
                     onFocus={() => setHoveredCategory(node.id)}
                     onBlur={() => setHoveredCategory(null)}
-                    onClick={() =>
-                      setHoveredCategory((prev) => (prev === node.id ? null : node.id))
-                    }
+                    onClick={() => {
+                      setSelectedSkill(null);
+                      setPinnedCategory((prev) => (prev === node.id ? null : node.id));
+                    }}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
-                        setHoveredCategory((prev) => (prev === node.id ? null : node.id));
+                        setSelectedSkill(null);
+                        setPinnedCategory((prev) => (prev === node.id ? null : node.id));
                       } else if (event.key === 'Escape') {
                         event.preventDefault();
                         setHoveredCategory(null);
+                        setPinnedCategory(null);
                         setSelectedSkill(null);
                       }
                     }}
                     tabIndex={0}
                     role="button"
-                    aria-pressed={hoveredCategory === node.id}
+                    aria-pressed={isPinned}
                     aria-label={`Inspect ${node.label} dependencies`}
                     className="cursor-pointer focus:outline-none [&:focus-visible_rect]:stroke-[2.5px]"
                   >
@@ -444,11 +458,12 @@ export function Skills() {
                         <li key={item.name}>
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
+                              setPinnedCategory(null);
                               setSelectedSkill((prev) =>
                                 prev === item.name ? null : item.name
-                              )
-                            }
+                              );
+                            }}
                             onMouseEnter={() => {
                               if (!selectedSkill) setHoveredCategory(category.id);
                             }}

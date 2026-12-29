@@ -54,7 +54,7 @@ function ProjectSlideContent({
       onMouseLeave={() => onHoverChange(null)}
       className={cn(
         'elevated-card group relative flex flex-col overflow-hidden rounded-3xl',
-        compact ? 'h-full p-5 sm:p-6' : 'p-5 sm:p-6 lg:p-5 xl:p-6'
+        compact ? 'h-full p-5 sm:p-6' : 'p-5 sm:p-6 lg:p-4 xl:p-6'
       )}
     >
       {/* Subtle hover background accent tint */}
@@ -81,7 +81,7 @@ function ProjectSlideContent({
       <div
         className={cn(
           'relative z-10 grid flex-1 gap-5',
-          compact ? 'grid-cols-1' : 'grid-cols-1 items-center lg:grid-cols-12 lg:gap-7'
+          compact ? 'grid-cols-1' : 'grid-cols-1 items-center lg:grid-cols-12 lg:gap-5 xl:gap-7'
         )}
       >
         {/* Visual Preview Frame */}
@@ -107,7 +107,7 @@ function ProjectSlideContent({
                 className={
                   compact
                     ? 'min-h-[225px] sm:min-h-[240px]'
-                    : 'min-h-[230px] sm:min-h-[245px] lg:min-h-[235px] xl:min-h-[270px]'
+                    : 'min-h-[230px] sm:min-h-[245px] lg:min-h-[205px] xl:min-h-[270px]'
                 }
               />
             </div>
@@ -142,8 +142,8 @@ function ProjectSlideContent({
 
             <h3
               className={cn(
-                'mt-2.5 font-display font-bold tracking-tight text-ink',
-                compact ? 'text-xl' : 'text-2xl lg:text-[1.75rem]'
+                'mt-2.5 font-display font-bold tracking-tight text-ink lg:mt-2 xl:mt-2.5',
+                compact ? 'text-xl' : 'text-2xl lg:text-[1.35rem] lg:leading-tight xl:text-[1.75rem]'
               )}
             >
               <Link
@@ -154,16 +154,16 @@ function ProjectSlideContent({
               </Link>
             </h3>
 
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            <p className="mt-2 text-sm leading-relaxed text-ink-secondary lg:mt-1.5 lg:text-[13px] lg:leading-snug xl:mt-2 xl:text-sm xl:leading-relaxed">
               {project.description}
             </p>
 
             {/* Key Highlights */}
-            <ul className="mt-3.5 space-y-1.5 border-t border-border-subtle pt-3.5">
+            <ul className="mt-3.5 space-y-1.5 border-t border-border-subtle pt-3.5 lg:mt-2.5 lg:space-y-1 lg:pt-2.5 xl:mt-3.5 xl:space-y-1.5 xl:pt-3.5">
               {project.highlights.slice(0, compact ? 2 : 3).map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-xs leading-relaxed text-ink-secondary"
+                  className="flex items-start gap-2 text-xs leading-relaxed text-ink-secondary lg:text-[11.5px] lg:leading-snug xl:text-xs xl:leading-relaxed"
                 >
                   <Check
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-glow"
@@ -175,7 +175,7 @@ function ProjectSlideContent({
             </ul>
 
             {/* Verified Tech Stack */}
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <div className="mt-4 flex flex-wrap gap-1.5 lg:mt-2.5 xl:mt-4">
               {visibleTags.map((tech) => (
                 <span
                   key={tech}
@@ -193,7 +193,7 @@ function ProjectSlideContent({
           </div>
 
           {/* Action Row */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5 xl:mt-5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5 lg:mt-3 lg:pt-2.5 xl:mt-5 xl:pt-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <Magnetic strength={0.18}>
                 <button
@@ -456,12 +456,12 @@ export function Projects() {
 
           <h2
             id="projects-heading"
-            className="display-section mt-2.5 text-3xl text-ink sm:text-4xl lg:text-[2.35rem] xl:mt-3 xl:text-[2.65rem]"
+            className="display-section mt-2 text-3xl text-ink sm:text-4xl lg:text-[2.15rem] xl:mt-3 xl:text-[2.65rem]"
           >
             Featured Systems.
           </h2>
 
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary xl:mt-2">
+          <p className="mt-1 text-sm leading-snug text-ink-secondary lg:text-[13px] xl:mt-2 xl:text-sm xl:leading-relaxed">
             Four production-oriented engineering builds spanning EdTech, smart library platforms,
             resilient distributed middleware, and AI career tooling.
           </p>
@@ -525,7 +525,7 @@ export function Projects() {
           className={cn(
             'relative overflow-hidden',
             isEditorialPinned &&
-              'lg:flex lg:h-[calc(100vh-4rem)] lg:min-h-[600px] lg:flex-col lg:justify-between lg:py-3 xl:pt-4 xl:pb-6'
+              'lg:flex lg:h-[calc(100vh-4rem)] lg:min-h-[540px] lg:flex-col lg:justify-between lg:py-2.5 xl:pt-4 xl:pb-6'
           )}
         >
           <div className="shrink-0">{projectsHeader}</div>
@@ -538,7 +538,7 @@ export function Projects() {
                   'mt-8 flex flex-col gap-8 px-4 sm:px-6 lg:mt-0',
                   prefersReducedMotion
                     ? 'mx-auto max-w-6xl'
-                    : 'lg:w-max lg:flex-row lg:items-center lg:gap-12 lg:px-[7vw]'
+                    : 'lg:w-max lg:flex-row lg:items-center lg:gap-10 lg:px-[5vw] xl:gap-12 xl:px-[7vw]'
                 )}
               >
                 {PROJECTS_DATA.map((project, index) => (
@@ -547,7 +547,8 @@ export function Projects() {
                     data-project-slide
                     className={cn(
                       'w-full',
-                      !prefersReducedMotion && 'lg:w-[82vw] lg:max-w-[1060px] lg:shrink-0'
+                      !prefersReducedMotion &&
+                        'lg:w-[88vw] lg:max-w-[1060px] lg:shrink-0 xl:w-[82vw]'
                     )}
                   >
                     <ProjectSlideContent
