@@ -8,10 +8,10 @@ import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
 import { splitElementText } from '../utils/splitText.ts';
 
 const HERO_LEDGER = [
-  { figure: '500+', label: 'LeetCode problems solved' },
-  { figure: '1620', label: 'Competitive contest rating' },
-  { figure: '362', label: 'API route handlers in EduMentor' },
-  { figure: '7.62', label: 'B.Tech CSE CGPA (scale of 10)' },
+  { figure: '500+', label: 'LeetCode solved' },
+  { figure: '1620', label: 'Contest rating' },
+  { figure: '362', label: 'API routes' },
+  { figure: '7.62', label: 'CGPA / 10' },
 ];
 
 export function Hero() {
@@ -103,11 +103,9 @@ export function Hero() {
           data-hero-stagger
           className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-b border-rule pb-3.5 font-mono text-[11px] tracking-[0.11em] text-ink-muted uppercase"
         >
-          <span>{PERSONAL_INFO.location}</span>
-          <span className="hidden sm:inline">
-            {PERSONAL_INFO.education.university} · {PERSONAL_INFO.education.duration}
-          </span>
-          <span>Open to SDE &amp; Full-Stack roles</span>
+          <span>Mathura, India</span>
+          <span className="hidden sm:inline">GLA University · 2023–2027</span>
+          <span>Open to SDE roles</span>
         </div>
 
         {/* Asymmetric Masthead + Portrait Spread */}
@@ -115,7 +113,7 @@ export function Hero() {
           {/* Left Column: Monumental Display Typography */}
           <div className="flex flex-col justify-center lg:col-span-7 xl:col-span-8">
             <p data-hero-stagger className="kicker mb-4 text-accent">
-              Software Engineer · Full-Stack Systems
+              Software Engineer
             </p>
 
             <h1
@@ -127,19 +125,17 @@ export function Hero() {
 
             <p
               ref={leadRef}
-              className="mt-6 max-w-[26ch] font-display text-[clamp(1.75rem,3.35vw,2.85rem)] leading-[1.09] tracking-[-0.018em] text-ink"
+              className="mt-6 max-w-[24ch] font-display text-[clamp(1.75rem,3.35vw,2.85rem)] leading-[1.09] tracking-[-0.018em] text-ink"
             >
-              Engineering <em className="italic text-accent">fault-tolerant</em> backends,
-              scalable APIs, and calm web interfaces.
+              Reliable <em className="italic text-accent">backends</em>, calm interfaces.
             </p>
 
             <p
               data-hero-stagger
-              className="mt-5 max-w-[54ch] text-[15px] leading-[1.68] text-ink-secondary sm:text-base"
+              className="mt-4 max-w-[46ch] text-[15px] leading-[1.6] text-ink-secondary sm:text-base"
             >
-              Computer Science undergraduate at GLA University, Mathura. I build modular
-              REST systems, asynchronous Redis queues, and TypeScript applications—grounded
-              in algorithmic rigor as an ICPC Regional Finalist.
+              CS undergraduate building full-stack systems with Node.js, TypeScript,
+              React, and MongoDB. ICPC Regional Finalist.
             </p>
 
             {/* Primary Actions */}

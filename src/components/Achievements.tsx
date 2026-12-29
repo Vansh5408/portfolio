@@ -57,8 +57,7 @@ export function Achievements() {
               id="achievements-heading"
               className="display-section-serif mt-3 text-[clamp(2.35rem,4.5vw,3.75rem)] text-ink"
             >
-              Competitive milestones &amp; <em className="italic text-accent">verified</em>{' '}
-              training.
+              Recognition<em className="italic text-accent">.</em>
             </h2>
           </div>
           <p className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase">
@@ -97,15 +96,11 @@ export function Achievements() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-[1.65rem] leading-[1.12] text-ink sm:text-[1.85rem]">
+                  <h3 className="mt-4 font-display text-[1.6rem] leading-[1.12] text-ink sm:text-[1.8rem]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1.5 font-mono text-[11.5px] text-ink-muted">
-                    {item.organization}
-                  </p>
-
-                  <p className="mt-3.5 max-w-[52ch] text-sm leading-[1.68] text-ink-secondary sm:text-[15px]">
+                  <p className="mt-2.5 max-w-[46ch] text-sm leading-[1.6] text-ink-secondary sm:text-[15px]">
                     {item.description}
                   </p>
                 </div>
@@ -132,18 +127,15 @@ export function Achievements() {
         <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <h3 className="font-display text-[2rem] leading-tight text-ink">
-              Certifications &amp; Training
+              Certifications
             </h3>
-            <p className="mt-2 max-w-[34ch] text-sm text-ink-secondary">
-              Verified coursework across generative AI, algorithms, and document databases.
-            </p>
           </div>
 
           <ul className="divide-y divide-rule border-y border-rule lg:col-span-8" role="list">
             {CERTIFICATIONS_DATA.map((cert, index) => (
               <li
                 key={cert.id}
-                className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6"
+                className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6"
               >
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-xs tabular-nums text-accent">
@@ -151,8 +143,7 @@ export function Achievements() {
                   </span>
                   <div>
                     <h4 className="font-medium text-ink">{cert.title}</h4>
-                    <p className="mt-0.5 text-sm text-ink-secondary">{cert.description}</p>
-                    <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                    <p className="font-mono text-[11px] text-ink-muted">
                       {cert.issuer}
                     </p>
                   </div>

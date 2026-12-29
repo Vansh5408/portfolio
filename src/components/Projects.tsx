@@ -89,12 +89,10 @@ export function Projects() {
               id="projects-heading"
               className="display-section-serif mt-3 text-[clamp(2.4rem,4.9vw,4rem)] text-ink"
             >
-              Systems built <em className="italic text-accent">end-to-end.</em>
+              Selected <em className="italic text-accent">work.</em>
             </h2>
-            <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ink-secondary sm:text-base">
-              Four production-oriented engineering builds spanning multi-role EdTech,
-              TypeScript library operations, distributed fault tolerance, and hybrid ATS
-              evaluation.
+            <p className="mt-3 text-[15px] text-ink-secondary sm:text-base">
+              Four full-stack, backend, and AI builds.
             </p>
           </div>
 
@@ -185,21 +183,21 @@ export function Projects() {
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-[clamp(1.85rem,2.9vw,2.55rem)] leading-[1.06] tracking-[-0.018em] text-ink">
+                      <h3 className="mt-5 font-display text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.018em] text-ink">
                         <Link
                           to={`/projects/${project.slug}`}
                           className="transition-colors hover:text-accent"
                         >
-                          {project.title}
+                          {project.shortTitle}
                         </Link>
                       </h3>
 
-                      <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.68] text-ink-secondary">
+                      <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.6] text-ink-secondary">
                         {project.description}
                       </p>
 
                       {/* Verified Spec Ledger */}
-                      <dl className="mt-6 grid grid-cols-3 gap-x-4 border-y border-rule py-4">
+                      <dl className="mt-6 grid grid-cols-3 gap-x-4 border-y border-rule py-3.5">
                         {project.metrics.map((metric) => (
                           <div key={metric.label}>
                             <dt className="font-mono text-[10px] tracking-[0.06em] text-ink-muted uppercase">
@@ -212,12 +210,9 @@ export function Projects() {
                         ))}
                       </dl>
 
-                      {/* Inline Comma-Separated Stack (Zero pill soup) */}
-                      <p className="mt-4 font-mono text-[11.5px] leading-relaxed text-ink-muted">
-                        {project.techStack.slice(0, 7).join(' · ')}
-                        {project.techStack.length > 7
-                          ? ` · +${project.techStack.length - 7} more`
-                          : ''}
+                      {/* Concise Stack Line */}
+                      <p className="mt-3.5 font-mono text-[11px] text-ink-muted">
+                        {project.techStack.slice(0, 5).join(' · ')}
                       </p>
                     </div>
 

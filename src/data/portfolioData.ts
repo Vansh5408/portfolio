@@ -174,39 +174,35 @@ export const NAV_LINKS: NavLinkItem[] = [
 ];
 
 export const ABOUT_DATA: AboutData = {
-  heading: 'Engineering with restraint and clarity.',
+  heading: 'About me.',
   summary:
-    'I am a B.Tech Computer Science and Engineering undergraduate (2023–2027) at GLA University, Mathura (CGPA 7.62/10), targeting Software Engineering and Full-Stack roles. Grounded in Data Structures & Algorithms, OOP, and DBMS, I design scalable REST APIs, role-based access systems, fault-tolerant backend patterns, and precision React applications.',
+    'I’m a B.Tech CSE student at GLA University (2023–2027), building full-stack products and fault-tolerant backends.',
   paragraphs: [
-    'Across my academic engineering journey, I have evolved from algorithmic problem solving into shipping complete systems end-to-end—implementing persistent Circuit Breaker state machines, multi-role EdTech architecture powered by Redis and BullMQ, algorithmic ATS scoring pipelines, and FAISS-backed vector retrieval services.',
-    'Whether optimizing Mongoose compound indexes in Express, orchestrating asynchronous job queues, or crafting responsive React interfaces, I prioritize architectural clarity, predictable failure modes, and clean code over spectacle.',
+    'I focus on REST APIs, Redis queues, MongoDB indexing, and clean React interfaces.',
   ],
   cards: [
     {
       id: 'education',
       title: 'Education',
       subtitle: 'GLA University, Mathura · 2023–2027',
-      badge: 'CGPA 7.62 / 10',
-      description:
-        'B.Tech in Computer Science and Engineering with core coursework across Data Structures, Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks.',
+      badge: '7.62 / 10',
+      description: 'B.Tech CSE, GLA University (2023–2027) · CGPA 7.62/10.',
       iconName: 'GraduationCap',
     },
     {
       id: 'fullstack-backend',
-      title: 'Full-Stack & Scalable Backend',
+      title: 'Backend & Full-Stack',
       subtitle: 'Node.js, Express, MongoDB, React & TypeScript',
-      badge: 'Systems Architecture',
-      description:
-        'Architecting modular REST APIs, JWT + httpOnly refresh cookie auth with RBAC, Redis-backed queues, fault-tolerant state machines, and modern TypeScript interfaces.',
+      badge: 'Systems',
+      description: 'Node.js, Express, MongoDB, Redis, React, and TypeScript.',
       iconName: 'Server',
     },
     {
       id: 'dsa-cp',
-      title: 'Competitive Programming & DSA',
-      subtitle: 'LeetCode 1620 Rating · 500+ Problems Solved',
-      badge: 'ICPC Regionalist',
-      description:
-        'Consistent algorithmic problem solving across trees, graphs, dynamic programming, and greedy optimization—reaching the ICPC Regional Contest at IIIT Gwalior and PW RIFT Hackathon finals.',
+      title: 'DSA & Contests',
+      subtitle: '500+ LeetCode · 1620 Rating',
+      badge: 'ICPC Finalist',
+      description: '500+ LeetCode solved, 1620 rating, ICPC Regional Finalist.',
       iconName: 'Code2',
     },
   ],
@@ -311,10 +307,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'EduMentor — Confidence-Based EdTech Platform',
     shortTitle: 'EduMentor',
     tagline:
-      'Multi-role learning & assessment ecosystem with Groq AI tutoring, adaptive quizzes, Redis/BullMQ queues, and real-time analytics.',
+      'Multi-role EdTech platform with AI tutoring, adaptive quizzes, and Redis/BullMQ queues.',
     category: 'Full-Stack',
     description:
-      'Full-stack personalized education platform supporting Students, Teachers, Admins, and Parents across Classes 6–12 with 362 API route handlers, dynamic assessment engines, and asynchronous AI workflows.',
+      'Multi-role EdTech platform with AI tutoring, adaptive quizzes, and async queues.',
     overview:
       'EduMentor is an end-to-end learning and institutional management platform built to support multi-role academic workflows (Student, Teacher, Admin, Parent) across Classes 6–12. The backend exposes 362 Express 5 route handlers under /api/v1 backed by MongoDB with compound indexing, Redis caching, BullMQ background queues, Socket.io real-time events, and Groq AI (llama3-70b-8192) integration.',
     problemStatement:
@@ -364,10 +360,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'AI-Powered Library Management System',
     shortTitle: 'Library Management',
     tagline:
-      'TypeScript full-stack library system with 3-tier RBAC, circulation alerts, Google Books & Open Library integration, and NLP search.',
+      'TypeScript library system with 3-tier RBAC, PDF viewing, and NLP catalog search.',
     category: 'Full-Stack',
     description:
-      'Type-safe React 19 and Express platform supporting Admin, Librarian, and User workflows with digital PDF reading, circulation alerts, external catalog enrichment, and custom NLP query handling.',
+      'TypeScript library system with RBAC, PDF viewing, and NLP catalog search.',
     overview:
       'Designed as a type-safe full-stack library operations platform, this system manages catalog discovery, borrowing/return lifecycles, overdue tracking, reservations, and PDF document viewing. A custom aiService.ts layer powers natural-language catalog search, personalized book recommendations, and an interactive library assistant.',
     problemStatement:
@@ -413,10 +409,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Circuit Breaker Pattern Implementation',
     shortTitle: 'Circuit Breaker',
     tagline:
-      'Resilient distributed fault-tolerance middleware with MongoDB-persisted CLOSED / OPEN / HALF_OPEN state transitions and live telemetry.',
+      'MongoDB-persisted fault-tolerance middleware preventing cascading payment outages.',
     category: 'Backend & Systems',
     description:
-      'Production-inspired fault-tolerance implementation protecting downstream payment requests through a persistent three-state state machine, sliding-window failure tracking, and a real-time monitoring SPA.',
+      'MongoDB-persisted fault-tolerance middleware preventing cascading payment outages.',
     overview:
       'Built to prevent cascading failures when external downstream dependencies degrade, this project implements a persistent Circuit Breaker pattern in Node.js and Express 5 backed by MongoDB. Circuit state survives process restarts and exposes administrative threshold controls, Prometheus-compatible metrics, and an interactive monitoring dashboard.',
     problemStatement:
@@ -460,10 +456,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'AI CareerForge — ATS Scorer & Interview Simulator',
     shortTitle: 'AI CareerForge',
     tagline:
-      'Hybrid algorithmic ATS resume analyzer and AI-powered mock interview simulator with multi-dimensional scoring and analytics.',
+      'Weighted ATS resume analyzer paired with a structured mock-interview simulator.',
     category: 'AI / ML',
     description:
-      'Full-stack career readiness platform combining deterministic PDF parsing and weighted ATS scoring with OpenAI (gpt-4o-mini) structured feedback and an interactive interview evaluation engine.',
+      'Weighted ATS resume analyzer paired with a structured mock-interview simulator.',
     overview:
       'AI CareerForge combines deterministic algorithmic analysis with LLM-guided coaching across 15 REST endpoints. Uploaded PDF resumes are parsed via Multer and pdf-parse, evaluated by a custom multi-factor ATS scorer, enriched with OpenAI gpt-4o-mini suggestions, and paired with role-based mock interviews tracked via Chart.js analytics.',
     problemStatement:
@@ -508,41 +504,37 @@ export const PROJECTS_DATA: ProjectItem[] = [
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: 'icpc-regionalist',
-    title: 'ICPC Regional Contest Finalist – IIIT Gwalior',
-    organization: 'ICPC Regional Contest · IIIT Gwalior',
+    title: 'ICPC Regional Finalist',
+    organization: 'IIIT Gwalior',
     metric: 'Regional Finalist',
-    description:
-      'Qualified and competed as a finalist at the ICPC Regional Contest hosted at IIIT Gwalior, solving complex algorithmic problems under strict time and memory constraints.',
+    description: 'Competed at IIIT Gwalior on timed algorithmic problems.',
     iconName: 'Trophy',
     url: null,
   },
   {
     id: 'pw-hackathon',
-    title: 'PW National Hackathon Finalist',
-    organization: 'RIFT Hackathon (PhysicsWallah)',
+    title: 'PW RIFT Hackathon Finalist',
+    organization: 'PhysicsWallah',
     metric: 'National Finalist',
-    description:
-      'Selected as a finalist at the RIFT National Hackathon by PhysicsWallah after rapid end-to-end engineering, architecture design, and live product pitching.',
+    description: 'Built and pitched an end-to-end prototype in the finals.',
     iconName: 'Award',
     url: null,
   },
   {
     id: 'leetcode-rating',
-    title: 'LeetCode Contest Rating – 1620',
-    organization: 'LeetCode Competitive Contests',
+    title: 'LeetCode Contest Rating',
+    organization: 'LeetCode',
     metric: '1620 Rating',
-    description:
-      'Achieved a 1620 contest rating through consistent participation in weekly and biweekly timed algorithmic coding contests.',
+    description: 'Earned across weekly and biweekly rated contests.',
     iconName: 'TrendingUp',
     url: 'https://leetcode.com/u/vansh1450',
   },
   {
     id: 'leetcode-500',
-    title: '500+ Coding Problems Solved',
+    title: '500+ Problems Solved',
     organization: 'LeetCode',
     metric: '500+ Solved',
-    description:
-      'Surpassed the 300+ milestone and solved 500+ Easy, Medium, and Hard coding problems on LeetCode spanning Data Structures, Trees, Graphs, and Dynamic Programming.',
+    description: 'Trees, graphs, dynamic programming, and greedy problems.',
     iconName: 'CheckCircle2',
     url: 'https://leetcode.com/u/vansh1450',
   },
@@ -554,26 +546,23 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Generative AI Training',
     issuer: 'Coding Blocks & GLA University',
     date: 'Jun–Jul 2025',
-    description:
-      'Intensive program covering Generative AI foundations, prompt engineering, and LLM application workflows.',
+    description: 'LLM workflows and prompt engineering.',
     url: null,
   },
   {
     id: 'hackerrank-ps',
     title: 'Problem Solving (Intermediate)',
     issuer: 'HackerRank',
-    date: 'Verified Credential',
-    description:
-      'Certification validating intermediate algorithmic efficiency across data structures and problem-solving patterns.',
+    date: 'Verified',
+    description: 'Intermediate data structures and algorithms.',
     url: 'https://www.hackerrank.com/profile/2315005408',
   },
   {
     id: 'datacamp-mongodb',
     title: 'Introduction to MongoDB',
     issuer: 'DataCamp',
-    date: 'Verified Credential',
-    description:
-      'Document data modeling, aggregation pipelines, and querying MongoDB databases in Python.',
+    date: 'Verified',
+    description: 'Document modeling and querying.',
     url: null,
   },
 ];
@@ -582,49 +571,33 @@ export const JOURNEY_DATA: JourneyItem[] = [
   {
     id: 'journey-2023',
     period: '2023',
-    title: 'Computer Science Foundations & B.Tech Entry',
+    title: 'CS Foundations',
     institution: 'GLA University, Mathura',
-    summary:
-      'Began B.Tech in Computer Science and Engineering. Built strong fundamentals in C, Java, Object-Oriented Programming, and core data structures.',
-    highlights: [
-      'Mastered memory basics, complexity analysis, and foundational linear/non-linear structures.',
-      'Started structured coding practice across university coursework and online judges.',
-    ],
+    summary: 'Started B.Tech CSE. Focused on C, Java, OOP, and core data structures.',
+    highlights: [],
   },
   {
     id: 'journey-2024-2025',
     period: '2024–2025',
-    title: 'DSA Mastery, Competitive Contests & Full-Stack Engineering',
-    institution: 'Competitive Programming & MERN Stack',
-    summary:
-      'Scaled algorithmic depth across trees, graphs, and dynamic programming while shipping full-stack MERN and TypeScript web applications.',
-    highlights: [
-      'Crossed 500+ LeetCode problems solved, earned a 1620 contest rating, and completed HackerRank Problem Solving (Intermediate).',
-      'Engineered AI-Powered Library Management System (TypeScript + 3-tier RBAC + custom NLP search) and modular full-stack REST applications.',
-    ],
+    title: 'DSA & Full-Stack Builds',
+    institution: 'MERN & TypeScript',
+    summary: 'Solved 500+ LeetCode problems (1620 rating) and built the TypeScript Library system.',
+    highlights: [],
   },
   {
     id: 'journey-2025-2026',
     period: '2025–2026',
-    title: 'Resilient Backend Systems, Applied AI & National Finals',
-    institution: 'Systems Architecture, Hackathons & ICPC',
-    summary:
-      'Focused on fault-tolerant backend architecture, vector retrieval pipelines, asynchronous queues, and competitive engineering stages.',
-    highlights: [
-      'Competed as ICPC Regional Contest Finalist (IIIT Gwalior) and PW National RIFT Hackathon Finalist.',
-      'Completed Coding Blocks & GLA University Generative AI course; built EduMentor (362 routes, Redis/BullMQ), Circuit Breaker Pattern Implementation, and AI CareerForge.',
-    ],
+    title: 'Backend Systems & Finals',
+    institution: 'ICPC & Hackathons',
+    summary: 'ICPC Regional and PW RIFT finalist. Shipped EduMentor, Circuit Breaker, and AI CareerForge.',
+    highlights: [],
   },
   {
     id: 'journey-2026-2027',
     period: '2026–2027',
-    title: 'Production Readiness & Software Engineering Roles',
-    institution: 'System Design & Graduation Class of 2027',
-    summary:
-      'Refining distributed systems design, observability, containerization, and clean architecture ahead of full-time Software Engineering opportunities.',
-    highlights: [
-      'Deepening practical knowledge of System Design, Redis caching, Dockerized deployments, and automated test reliability.',
-      'Actively seeking Software Development Engineer (SDE) and Full-Stack Engineering internships and new-grad roles.',
-    ],
+    title: 'Production & SDE Roles',
+    institution: 'Class of 2027',
+    summary: 'Deepening system design, Redis, and Docker while seeking SDE and full-stack roles.',
+    highlights: [],
   },
 ];

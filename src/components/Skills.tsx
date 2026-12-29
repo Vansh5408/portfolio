@@ -105,11 +105,10 @@ export function Skills() {
               id="skills-heading"
               className="display-section-serif mt-3 text-[clamp(2.35rem,4.5vw,3.75rem)] text-ink"
             >
-              Languages, systems &amp; <em className="italic text-accent">foundations.</em>
+              Technical <em className="italic text-accent">stack.</em>
             </h2>
-            <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ink-secondary sm:text-base">
-              Select any technology below to trace how it connects across layers of my
-              engineering stack.
+            <p className="mt-3 text-[15px] text-ink-secondary">
+              Click any item to trace dependencies.
             </p>
           </div>
 
@@ -158,20 +157,15 @@ export function Skills() {
                   <span className="font-mono text-xs tabular-nums text-accent">
                     0{index + 1}
                   </span>
-                  <div>
-                    <h3 className="font-display text-[1.75rem] leading-[1.08] text-ink">
-                      {category.title}
-                    </h3>
-                    <p className="mt-1.5 max-w-[36ch] text-sm leading-relaxed text-ink-secondary">
-                      {category.description}
-                    </p>
-                  </div>
+                  <h3 className="font-display text-[1.7rem] leading-[1.08] text-ink">
+                    {category.title}
+                  </h3>
                 </div>
 
-                {/* Right Column: Interactive Typographic Technology Matrix */}
+                {/* Right Column: Clean Interactive Technology Row */}
                 <ul
                   role="list"
-                  className="flex flex-wrap items-start gap-x-8 gap-y-4 pl-8 lg:col-span-8 lg:pl-0"
+                  className="flex flex-wrap items-center gap-x-7 gap-y-3 pl-8 lg:col-span-8 lg:pl-0"
                 >
                   {category.items.map((item) => {
                     const isSelected = selectedSkill === item.name;
@@ -189,7 +183,7 @@ export function Skills() {
                           }
                           aria-pressed={isSelected}
                           className={cn(
-                            'group flex flex-col items-start border-b pb-1 text-left transition-[color,border-color,opacity] duration-200',
+                            'border-b pb-0.5 text-[15.5px] font-medium transition-[color,border-color,opacity] duration-200',
                             isSelected
                               ? 'border-accent text-accent'
                               : isLinked
@@ -199,14 +193,7 @@ export function Skills() {
                                   : 'border-transparent text-ink hover:border-rule-strong'
                           )}
                         >
-                          <span className="text-[15.5px] font-medium leading-snug sm:text-base">
-                            {item.name}
-                          </span>
-                          {item.note && (
-                            <span className="font-mono text-[10.5px] text-ink-muted">
-                              {item.note}
-                            </span>
-                          )}
+                          {item.name}
                         </button>
                       </li>
                     );

@@ -42,18 +42,13 @@ export function About() {
     >
       {/* Chiaroscuro Editorial Breath Band */}
       <div className="bg-anchor text-anchor-ink">
-        <div className="editorial-container py-20 sm:py-24 lg:py-28">
-          <div data-about-fade className="max-w-4xl">
-            <p className="kicker-anchor mb-5">Engineering Note</p>
-            <blockquote className="font-display text-[clamp(1.85rem,3.6vw,3.15rem)] leading-[1.15] tracking-[-0.015em] text-anchor-ink italic">
-              &ldquo;From algorithmic contests and memory basics to persistent state
-              machines and async queues—I care about systems that remain readable when
-              they fail.&rdquo;
-            </blockquote>
-            <p className="mt-6 font-mono text-[11px] tracking-[0.1em] text-anchor-muted uppercase">
-              {PERSONAL_INFO.name} · {PERSONAL_INFO.education.university}
-            </p>
-          </div>
+        <div className="editorial-container py-16 sm:py-20 lg:py-24">
+          <blockquote
+            data-about-fade
+            className="max-w-3xl font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-[-0.015em] text-anchor-ink italic"
+          >
+            &ldquo;Good systems stay simple under load and readable when they fail.&rdquo;
+          </blockquote>
         </div>
       </div>
 
@@ -72,8 +67,7 @@ export function About() {
                   id="about-heading"
                   className="display-section-serif mt-3 text-[clamp(2.25rem,4vw,3.35rem)] text-ink"
                 >
-                  Engineering with <em className="italic text-accent">clarity</em> and
-                  restraint.
+                  About <em className="italic text-accent">me.</em>
                 </h2>
               </div>
 
@@ -136,36 +130,26 @@ export function About() {
                 ))}
               </div>
 
-              {/* Hairline-Ruled Focus Ledger (Zero Card Soup) */}
-              <div className="mt-14 divide-y divide-rule border-y border-rule">
+              {/* Hairline-Ruled Focus Ledger */}
+              <div className="mt-12 divide-y divide-rule border-y border-rule">
                 {ABOUT_DATA.cards.map((item, idx) => (
                   <article
                     key={item.id}
                     data-about-fade
-                    className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6 sm:py-8"
+                    className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                   >
                     <div className="flex items-baseline gap-4 sm:col-span-5">
                       <span className="font-mono text-xs tabular-nums text-accent">
                         0{idx + 1}
                       </span>
-                      <div>
-                        <h3 className="font-display text-[1.65rem] leading-tight text-ink">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 font-mono text-[11px] text-ink-muted">
-                          {item.badge}
-                        </p>
-                      </div>
+                      <h3 className="font-display text-[1.6rem] leading-tight text-ink">
+                        {item.title}
+                      </h3>
                     </div>
 
-                    <div className="pl-8 sm:col-span-7 sm:pl-0">
-                      <p className="text-sm leading-[1.68] text-ink-secondary sm:text-[15px]">
-                        {item.description}
-                      </p>
-                      <p className="mt-2 font-mono text-[11px] text-ink-muted">
-                        {item.subtitle}
-                      </p>
-                    </div>
+                    <p className="pl-8 text-sm leading-relaxed text-ink-secondary sm:col-span-7 sm:pl-0 sm:text-[15px]">
+                      {item.description}
+                    </p>
                   </article>
                 ))}
               </div>

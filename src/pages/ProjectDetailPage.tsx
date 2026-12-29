@@ -286,8 +286,7 @@ export function ProjectDetailPage() {
             <div className="border-t border-rule pt-6">
               <h2 className="kicker mb-3">Source Verification</h2>
               <p className="text-sm leading-relaxed text-ink-secondary">
-                Inspect route handlers, schemas, configuration, and tests directly in the
-                repository.
+                Routes, schemas, config, and tests live in the repository.
               </p>
               <a
                 href={project.githubUrl}

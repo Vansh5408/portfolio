@@ -68,8 +68,7 @@ export function Journey() {
               id="journey-heading"
               className="display-section-serif mt-3 text-[clamp(2.35rem,4.5vw,3.75rem)] text-ink"
             >
-              Four years from <em className="italic text-accent">fundamentals</em> to
-              systems.
+              Journey<em className="italic text-accent">.</em>
             </h2>
           </div>
           <p className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase tabular-nums">
@@ -127,25 +126,9 @@ export function Journey() {
                         {milestone.institution}
                       </p>
                     )}
-                    <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.68] text-ink-secondary">
+                    <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.6] text-ink-secondary">
                       {milestone.summary}
                     </p>
-
-                    {milestone.highlights.length > 0 && (
-                      <ul className="mt-4 max-w-[62ch] space-y-2 text-sm leading-relaxed text-ink-secondary">
-                        {milestone.highlights.map((point) => (
-                          <li key={point} className="flex items-baseline gap-3">
-                            <span
-                              aria-hidden="true"
-                              className="font-mono text-xs text-accent"
-                            >
-                              —
-                            </span>
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
                 </li>
               );

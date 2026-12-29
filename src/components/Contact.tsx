@@ -295,8 +295,7 @@ export function Contact() {
             id="contact-heading"
             className="display-section-serif mt-4 max-w-4xl text-[clamp(2.75rem,6vw,5.25rem)] text-anchor-ink"
           >
-            Let&apos;s build something{' '}
-            <em className="italic text-accent-on-anchor">worth keeping.</em>
+            Let&apos;s <em className="italic text-accent-on-anchor">talk.</em>
           </h2>
         </div>
 
@@ -416,13 +415,12 @@ export function Contact() {
                   <h3 className="mt-2 font-display text-3xl text-anchor-ink">
                     Ready in your email client.
                   </h3>
-                  <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-anchor-secondary">
-                    Because this portfolio runs statically with no backend form server, a
-                    prefilled message to{' '}
+                  <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-anchor-secondary">
+                    Draft prepared for{' '}
                     <span className="font-mono text-xs text-anchor-ink">
                       {PERSONAL_INFO.email}
-                    </span>{' '}
-                    has been prepared below.
+                    </span>
+                    .
                   </p>
                 </div>
 
@@ -571,7 +569,7 @@ export function Contact() {
                     name="subject"
                     type="text"
                     maxLength={MAX_SUBJECT_LENGTH}
-                    placeholder="Role opportunity, collaboration, or engineering question"
+                    placeholder="Role or project"
                     value={values.subject}
                     onChange={handleChange('subject')}
                     onBlur={handleBlur('subject')}
@@ -612,7 +610,7 @@ export function Contact() {
                     name="message"
                     rows={4}
                     maxLength={MAX_MESSAGE_LENGTH}
-                    placeholder="Tell me briefly about the team, role, or project scope..."
+                    placeholder="Write a short message..."
                     value={values.message}
                     onChange={handleChange('message')}
                     onBlur={handleBlur('message')}
@@ -641,7 +639,7 @@ export function Contact() {
 
                 <div className="flex flex-col-reverse gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-anchor-muted">
-                    Opens a prefilled draft in your email client (static site, no server storage).
+                    Opens in your mail app.
                   </p>
 
                   <button
