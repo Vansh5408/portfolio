@@ -120,6 +120,7 @@ export function Achievements() {
           headingId="achievements-heading"
           headingAriaLabel="Competitive milestones and verified credentials."
           headingRef={headingRef}
+          headingClassName="text-3xl sm:text-5xl lg:text-6xl"
           description="Regional and national contest finals, algorithmic benchmarks, and verified technical training across computer science fundamentals."
         />
 
@@ -188,7 +189,7 @@ export function Achievements() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-wide text-accent-glow transition-colors hover:text-ink"
+                      className="inline-flex items-center gap-1.5 rounded-sm font-mono text-xs font-medium tracking-wide text-accent-glow transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-elevated"
                     >
                       <span>VIEW VERIFIED PROFILE</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -212,7 +213,7 @@ export function Achievements() {
                 Certifications &amp; Training
               </h3>
             </div>
-            <span className="font-mono text-[11px] tracking-wider text-ink-dim uppercase">
+            <span className="font-mono text-[11px] tracking-wider text-ink-secondary uppercase">
               {CERTIFICATIONS_DATA.length} verified credentials
             </span>
           </div>
@@ -225,7 +226,7 @@ export function Achievements() {
                 className="flex flex-col justify-between gap-3 py-4 first:pt-5 last:pb-1 md:flex-row md:items-center md:gap-6"
               >
                 <div className="flex items-start gap-3.5 md:max-w-xl">
-                  <span className="mt-1 font-mono text-[11px] text-ink-dim">
+                  <span className="mt-1 font-mono text-[11px] text-ink-secondary">
                     0{index + 1}
                   </span>
                   <div>
@@ -252,7 +253,7 @@ export function Achievements() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-ink-secondary transition-colors hover:text-ink"
+                      className="inline-flex items-center gap-1 rounded-sm font-mono text-xs font-medium text-ink-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
                       <span>Verify</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

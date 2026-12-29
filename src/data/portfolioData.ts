@@ -601,7 +601,7 @@ export const JOURNEY_DATA: JourneyItem[] = [
       'Scaled algorithmic depth across trees, graphs, and dynamic programming while shipping full-stack MERN and TypeScript web applications.',
     highlights: [
       'Crossed 500+ LeetCode problems solved, earned a 1620 contest rating, and completed HackerRank Problem Solving (Intermediate).',
-      'Built Amazon Website Clone (Stripe + Razorpay) and AI-Powered Library Management System (TypeScript + RBAC).',
+      'Engineered AI-Powered Library Management System (TypeScript + 3-tier RBAC + custom NLP search) and modular full-stack REST applications.',
     ],
   },
   {
@@ -613,7 +613,7 @@ export const JOURNEY_DATA: JourneyItem[] = [
       'Focused on fault-tolerant backend architecture, vector retrieval pipelines, asynchronous queues, and competitive engineering stages.',
     highlights: [
       'Competed as ICPC Regional Contest Finalist (IIIT Gwalior) and PW National RIFT Hackathon Finalist.',
-      'Completed Coding Blocks & GLA University Generative AI course; built EduMentor (362 routes, Redis/BullMQ), Circuit Breaker Pattern, AI CareerForge, and CineMate.',
+      'Completed Coding Blocks & GLA University Generative AI course; built EduMentor (362 routes, Redis/BullMQ), Circuit Breaker Pattern Implementation, and AI CareerForge.',
     ],
   },
   {

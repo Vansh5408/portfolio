@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BookOpen, Check, GraduationCap } from 'lucide-react';
-import { JOURNEY_DATA } from '../data/portfolioData.ts';
+import { JOURNEY_DATA, PERSONAL_INFO } from '../data/portfolioData.ts';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe.ts';
 import { cn } from '../utils/cn.ts';
 import { splitElementText, type SplitTextResult } from '../utils/splitText.ts';
@@ -97,11 +97,12 @@ export function Journey() {
           eyebrowIcon={
             <GraduationCap className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           }
-          meta="B.TECH CSE · 2023–2027"
+          meta={`B.TECH CSE · ${PERSONAL_INFO.education.duration} · CGPA ${PERSONAL_INFO.education.cgpa}`}
           title="ACADEMIC & ENGINEERING PROGRESSION."
           headingId="journey-heading"
           headingAriaLabel="Academic and engineering progression."
           headingRef={headingRef}
+          headingClassName="text-3xl sm:text-5xl lg:text-6xl"
           description="My university computer science learning timeline at GLA University, Mathura — progressing from programming fundamentals and DSA to fault-tolerant backend systems and applied AI."
         />
 
@@ -120,7 +121,7 @@ export function Journey() {
             className="absolute top-4 bottom-4 left-[15px] w-px origin-top bg-gradient-to-b from-accent via-accent-glow to-accent/40 sm:left-[19px]"
           />
 
-          <ol className="space-y-6 sm:space-y-8">
+          <ol aria-label="Academic and engineering timeline milestones" className="space-y-6 sm:space-y-8">
             {JOURNEY_DATA.map((milestone, index) => {
               const isCurrent = index === JOURNEY_DATA.length - 1;
 
@@ -155,7 +156,7 @@ export function Journey() {
                           {milestone.period}
                         </span>
                         <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary">
-                          <BookOpen className="h-3.5 w-3.5 text-ink-dim" aria-hidden="true" />
+                          <BookOpen className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
                           <span>{milestone.institution}</span>
                         </span>
                       </div>
