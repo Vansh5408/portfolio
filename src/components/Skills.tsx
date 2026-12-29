@@ -244,7 +244,11 @@ export function Skills() {
             <span className="font-mono text-[11px] tracking-widest text-ink-dim uppercase">
               Interactive Dependency Graph · 6 Architectural Layers
             </span>
-            <span className="font-mono text-[11px] text-ink-secondary">
+            <span
+              role="status"
+              aria-live="polite"
+              className="font-mono text-[11px] text-ink-secondary"
+            >
               {selectedSkill
                 ? `${highlightedSkills.size - 1} cross-layer links active`
                 : hoveredCategory
@@ -252,6 +256,14 @@ export function Skills() {
                   : 'Hover nodes or click tags below'}
             </span>
           </div>
+
+          <p className="sr-only" role="status" aria-live="polite">
+            {selectedSkill
+              ? `Tracing ${selectedSkill}: ${highlightedSkills.size - 1} connected technologies across ${activeCategoryIds.size} architectural layers.`
+              : hoveredCategory
+                ? `Inspecting ${hoveredCategory} layer and its connected dependencies.`
+                : ''}
+          </p>
 
           <div className="relative h-[320px] w-full">
             <svg
@@ -295,11 +307,21 @@ export function Skills() {
                     onClick={() =>
                       setHoveredCategory((prev) => (prev === node.id ? null : node.id))
                     }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setHoveredCategory((prev) => (prev === node.id ? null : node.id));
+                      } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        setHoveredCategory(null);
+                        setSelectedSkill(null);
+                      }
+                    }}
                     tabIndex={0}
                     role="button"
                     aria-pressed={hoveredCategory === node.id}
                     aria-label={`Inspect ${node.label} dependencies`}
-                    className="cursor-pointer focus:outline-none"
+                    className="cursor-pointer focus:outline-none [&:focus-visible_rect]:stroke-[2.5px]"
                   >
                     <rect
                       x={-110}
