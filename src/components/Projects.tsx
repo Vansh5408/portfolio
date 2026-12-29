@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -54,7 +54,7 @@ function ProjectSlideContent({
       onMouseLeave={() => onHoverChange(null)}
       className={cn(
         'elevated-card group relative flex flex-col overflow-hidden rounded-3xl',
-        compact ? 'h-full p-5 sm:p-6' : 'p-5 sm:p-6 lg:p-6'
+        compact ? 'h-full p-5 sm:p-6' : 'p-5 sm:p-6 lg:p-5 xl:p-6'
       )}
     >
       {/* Subtle hover background accent tint */}
@@ -97,7 +97,7 @@ function ProjectSlideContent({
             data-project-visual
             onClick={() => onSelectProject(project)}
             aria-label={`Inspect ${project.shortTitle} technical architecture`}
-            className="block w-full overflow-hidden rounded-2xl text-left focus-visible:outline-none"
+            className="block w-full overflow-hidden rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
             <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
               <ProjectPreview
@@ -107,7 +107,7 @@ function ProjectSlideContent({
                 className={
                   compact
                     ? 'min-h-[225px] sm:min-h-[240px]'
-                    : 'min-h-[240px] sm:min-h-[260px] lg:min-h-[270px]'
+                    : 'min-h-[230px] sm:min-h-[245px] lg:min-h-[235px] xl:min-h-[270px]'
                 }
               />
             </div>
@@ -193,7 +193,7 @@ function ProjectSlideContent({
           </div>
 
           {/* Action Row */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-border-subtle pt-3.5 xl:mt-5">
             <div className="flex flex-wrap items-center gap-2">
               <Magnetic strength={0.18}>
                 <button
@@ -259,6 +259,7 @@ export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinStageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const jumpButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const mmRef = useRef<gsap.MatchMedia | null>(null);
   const pinTriggerRef = useRef<ScrollTrigger | null>(null);
   const activeSlideRef = useRef<number>(0);
@@ -421,6 +422,27 @@ export function Projects() {
     scrollTo(targetY, { duration: 0.85 });
   };
 
+  const handleJumpKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % PROJECTS_DATA.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = PROJECTS_DATA.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    jumpButtonRefs.current[nextIndex]?.focus();
+    handleJumpToSlide(nextIndex);
+  };
+
   const isEditorialPinned = viewMode === 'editorial' && !prefersReducedMotion;
 
   const projectsHeader = (
@@ -434,12 +456,12 @@ export function Projects() {
 
           <h2
             id="projects-heading"
-            className="display-section mt-3 text-3xl text-ink sm:text-4xl lg:text-[2.65rem]"
+            className="display-section mt-2.5 text-3xl text-ink sm:text-4xl lg:text-[2.35rem] xl:mt-3 xl:text-[2.65rem]"
           >
             Featured Systems.
           </h2>
 
-          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary xl:mt-2">
             Four production-oriented engineering builds spanning EdTech, smart library platforms,
             resilient distributed middleware, and AI career tooling.
           </p>
@@ -503,7 +525,7 @@ export function Projects() {
           className={cn(
             'relative overflow-hidden',
             isEditorialPinned &&
-              'lg:flex lg:h-[calc(100vh-4rem)] lg:min-h-[560px] lg:flex-col lg:justify-between lg:pt-4 lg:pb-6'
+              'lg:flex lg:h-[calc(100vh-4rem)] lg:min-h-[600px] lg:flex-col lg:justify-between lg:py-3 xl:pt-4 xl:pb-6'
           )}
         >
           <div className="shrink-0">{projectsHeader}</div>
@@ -543,7 +565,7 @@ export function Projects() {
               {!prefersReducedMotion && (
                 <div className="mx-auto hidden w-full max-w-6xl shrink-0 items-center justify-between gap-4 px-6 lg:flex">
                   <div
-                    role="tablist"
+                    role="group"
                     aria-label="Jump to project slide"
                     className="flex items-center gap-2"
                   >
@@ -552,10 +574,13 @@ export function Projects() {
                       return (
                         <button
                           key={project.id}
+                          ref={(el) => {
+                            jumpButtonRefs.current[index] = el;
+                          }}
                           type="button"
-                          role="tab"
-                          aria-selected={isActive}
+                          aria-pressed={isActive}
                           onClick={() => handleJumpToSlide(index)}
+                          onKeyDown={(event) => handleJumpKeyDown(event, index)}
                           className={cn(
                             'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] transition-all',
                             isActive

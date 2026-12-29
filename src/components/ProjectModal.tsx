@@ -116,6 +116,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={`modal-title-${project.id}`}
+            aria-describedby={`modal-desc-${project.id}`}
             data-lenis-prevent
             initial={
               prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }
@@ -160,7 +161,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm text-ink-secondary">{project.tagline}</p>
+                <p
+                  id={`modal-desc-${project.id}`}
+                  className="mt-1 text-sm text-ink-secondary"
+                >
+                  {project.tagline}
+                </p>
               </div>
 
               <button
